@@ -788,7 +788,7 @@
 
 .apps .palco .centro img {
   display: block;
-  width: 220px;
+  width: 260px;
   height: auto;
   filter: drop-shadow(0 10px 40px rgba(209, 22, 31, 0.6));
 }
@@ -1042,7 +1042,7 @@
   }
 
   .apps .palco .centro img {
-    width: 170px;
+    width: 205px;
   }
 
   .apps .conta {
@@ -1444,13 +1444,15 @@
   align-items: center;
   justify-content: center;
   color: var(--cor-branco);
-  background: var(--cor-destaque);
+  background: #0b0b0d;
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 2.6cqw;
 }
 
 .cartas .carta .bloqueio .aviso .marca .icone {
-  width: 5.4cqw;
-  height: 5.4cqw;
+  width: 76%;
+  height: 76%;
+  object-fit: contain;
 }
 
 .cartas .carta .bloqueio .aviso .corpo {
@@ -1815,13 +1817,15 @@
   align-items: center;
   justify-content: center;
   color: var(--cor-branco);
-  background: var(--cor-destaque);
+  background: #0b0b0d;
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 10px;
 }
 
 .pay .aviso .app .icone {
-  width: 20px;
-  height: 20px;
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
 }
 
 .pay .aviso .corpo {
@@ -4132,8 +4136,9 @@
 }
 
 .final .caixa .marca .icone {
-  width: 320px;
-  height: 320px;
+  width: 290px;
+  height: 290px;
+  object-fit: contain;
 }
 
 .final .caixa .selo {
@@ -4263,7 +4268,7 @@ footer.rodape .marca {
 
 footer.rodape .marca img {
   width: auto;
-  height: 30px;
+  height: 52px;
 }
 
 footer.rodape .marca p {

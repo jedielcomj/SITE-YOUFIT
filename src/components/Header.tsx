@@ -11,8 +11,8 @@ export function Header({ search }: HeaderProps) {
   return (
     <header className="menu">
       <div className="barra">
-        <a className="marca" href="#topo" aria-label="MetaFit, voltar ao topo">
-          <img src="/images/logo.svg" alt="MetaFit" width={95} height={28} />
+        <a className="marca" href="#topo" aria-label="YouFit, voltar ao topo">
+          <img src="/images/youfit-logo-header.webp" alt="YouFit" width={162} height={28} />
         </a>
         <nav className="links" aria-label="Seções da página">
           <a href="#recursos">Recursos</a>

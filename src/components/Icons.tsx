@@ -55,6 +55,19 @@ export function IconBolt({ className = 'icone' }: IconProps) {
   );
 }
 
+export function YouFitMark({ className = 'icone' }: IconProps) {
+  return (
+    <img
+      className={className}
+      src="/images/youfit-icon.webp"
+      alt=""
+      width={256}
+      height={256}
+      aria-hidden="true"
+    />
+  );
+}
+
 export function IconPlus({ className = 'icone' }: IconProps) {
   return (
     <svg

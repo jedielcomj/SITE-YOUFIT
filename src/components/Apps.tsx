@@ -196,7 +196,7 @@ export function Apps() {
         </h2>
         <p>
           Planilha para cobrança, Forms para as perguntas, PDF para o treino, WhatsApp todo
-          bagunçado e agenda no caderninho. A MetaFit junta tudo isso em um lugar só.
+          bagunçado e agenda no caderninho. A YouFit junta tudo isso em um lugar só.
         </p>
       </div>
 
@@ -254,10 +254,10 @@ export function Apps() {
 
         <div className="centro">
           <img
-            src="/images/logo.svg"
-            alt=""
-            width={168}
-            height={49}
+            src="/images/youfit-logo-tagline.webp"
+            alt="YouFit - Sua evolução, nosso foco"
+            width={260}
+            height={54}
             loading="lazy"
             decoding="async"
           />
@@ -268,7 +268,7 @@ export function Apps() {
       <p className="conta">
         <s>14 apps abertos</s>
         <IconArrowRight />
-        <strong>1 MetaFit</strong>
+        <strong>1 YouFit</strong>
       </p>
     </section>
   );

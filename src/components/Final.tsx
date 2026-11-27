@@ -1,6 +1,6 @@
 import React from 'react';
 import { appendUtmParams, TRIAL_CHECKOUT_URL, WHATSAPP_URL } from '../utils/utm';
-import { IconBolt, IconCheck } from './Icons';
+import { IconCheck, YouFitMark } from './Icons';
 
 interface FinalProps {
   search: string;
@@ -16,7 +16,7 @@ export function Final({ search }: FinalProps) {
       <div className="caixa">
         <span className="brilho" aria-hidden="true" />
         <span className="marca" aria-hidden="true">
-          <IconBolt />
+          <YouFitMark />
         </span>
         <span className="selo">Bora?</span>
         <h2>

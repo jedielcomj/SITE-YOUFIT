@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { BrowserLockIcon, IconArrowRight, IconBolt, IconCheck, StatusSignalIcons } from './Icons';
+import { BrowserLockIcon, IconArrowRight, IconCheck, StatusSignalIcons, YouFitMark } from './Icons';
 
 const PAYMENTS = [
   { nome: 'Julia Buckoski', produto: 'Plano Trimestral', valor: 'R$ 549,00' },
@@ -39,7 +39,7 @@ export function Pay() {
           <span className="selo">Recebimento automático</span>
           <h2>O dinheiro do aluno cai sozinho na sua conta</h2>
           <p>
-            O aluno paga por Pix ou cartão pelo MetaFit Pay e o valor entra no seu saldo sem você
+            O aluno paga por Pix ou cartão pelo YouFit Pay e o valor entra no seu saldo sem você
             cobrar ninguém. No painel você vê o que já está pronto para saque, o que ainda vai
             liberar e quem pagou.
           </p>
@@ -73,11 +73,11 @@ export function Pay() {
                   className="aviso"
                 >
                   <span className="app">
-                    <IconBolt />
+                    <YouFitMark />
                   </span>
                   <span className="corpo">
                     <span className="linha">
-                      <b>MetaFit</b>
+                      <b>YouFit</b>
                       <small>{WHEN_LABELS[0]}</small>
                     </span>
                     <strong>Pagamento recebido</strong>
@@ -97,7 +97,7 @@ export function Pay() {
                 </div>
                 <img
                   src="/imagens/ighi5rz5oj0q2bhb-claro-financeiro-celular.webp"
-                  alt="Financeiro da MetaFit no celular com saldo disponível, saldo pendente e os pagamentos dos alunos"
+                  alt="Financeiro da YouFit no celular com saldo disponível, saldo pendente e os pagamentos dos alunos"
                   width={900}
                   height={1602}
                   loading="lazy"
@@ -119,12 +119,12 @@ export function Pay() {
                 </span>
                 <span className="endereco">
                   <BrowserLockIcon />
-                  app.metafit.cc/financeiro
+                  app.youfit.cc/financeiro
                 </span>
               </div>
               <img
                 src="/imagens/n4j9ck7zhgwx58t5-claro-financeiro-desktop.webp"
-                alt="Painel Financeiro da MetaFit no computador com saldos, botões de saque e a lista de transações dos alunos"
+                alt="Painel Financeiro da YouFit no computador com saldos, botões de saque e a lista de transações dos alunos"
                 width={1600}
                 height={1000}
                 loading="lazy"
@@ -143,11 +143,11 @@ export function Pay() {
                   className="aviso"
                 >
                   <span className="app">
-                    <IconBolt />
+                    <YouFitMark />
                   </span>
                   <span className="corpo">
                     <span className="linha">
-                      <b>MetaFit</b>
+                      <b>YouFit</b>
                       <small>{WHEN_LABELS[0]}</small>
                     </span>
                     <strong>Pagamento recebido</strong>

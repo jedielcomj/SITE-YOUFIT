@@ -41,7 +41,7 @@ const PLANS: PlanItem[] = [
       'Gestão de pagamentos e cobrança automática',
       'Anamnese personalizada',
       'Kanban estilo Trello',
-      'App MetaFit para alunos, gratuito',
+      'App YouFit para alunos, gratuito',
     ],
   },
   {

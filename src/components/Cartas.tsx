@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { IconBolt, StatusSignalIcons } from './Icons';
+import { StatusSignalIcons, YouFitMark } from './Icons';
 
 interface CardItem {
   num: string;
@@ -23,8 +23,8 @@ const CARDS: CardItem[] = [
     tipo: 'tela',
     titulo: 'Dashboard',
     imagem: '/imagens/youfit-dashboard.webp',
-    reserva: '/assets/aistudio/image_5f0d89a6.png',
-    alt: 'Tela inicial do app YouFit com fichas de treino, progresso da semana e treino do dia',
+    reserva: '/assets/aistudio/image_68706cd1.png',
+    alt: 'Tela inicial do app YouFit com fichas de treino, referências gerais e semana de treinos',
     texto:
       'Tudo do dia numa tela só: treino, dieta, hidratação e próximos treinos. O aluno abre o app e sabe exatamente o que fazer hoje, sem depender de mensagem sua.',
   },
@@ -480,11 +480,11 @@ export function Cartas() {
                               className="aviso"
                             >
                               <span className="marca" aria-hidden="true">
-                                <IconBolt />
+                                <YouFitMark />
                               </span>
                               <div className="corpo">
                                 <span className="linha">
-                                  <b>MetaFit</b>
+                                  <b>YouFit</b>
                                   <small>{RELATIVE_TIMES[idx] || item.quando}</small>
                                 </span>
                                 <strong>{item.titulo}</strong>

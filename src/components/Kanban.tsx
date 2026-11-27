@@ -65,7 +65,7 @@ export function Kanban() {
                 </span>
                 <span className="endereco">
                   <BrowserLockIcon />
-                  app.metafit.cc/kanban
+                  app.youfit.cc/kanban
                 </span>
               </div>
               <video
@@ -79,7 +79,7 @@ export function Kanban() {
                 loop
                 playsInline
                 preload="none"
-                aria-label="Quadro Kanban da MetaFit com alunos sendo arrastados entre as etapas"
+                aria-label="Quadro Kanban da YouFit com alunos sendo arrastados entre as etapas"
               />
             </div>
           </div>

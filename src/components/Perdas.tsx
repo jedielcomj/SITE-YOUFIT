@@ -218,7 +218,7 @@ export function Perdas({ search }: PerdasProps) {
           <p className="premissa">
             Estimativa: 1 em cada 10 alunos atrasa ou some sem pagar e 1 em cada 20 não renova
             porque ninguém cobrou. No WhatsApp são uns 15 min por aluno entre lembrete, conferir
-            Pix, cobrar atrasado e renovar, mais 1h para fechar o mês. Com a MetaFit a cobrança é
+            Pix, cobrar atrasado e renovar, mais 1h para fechar o mês. Com a YouFit a cobrança é
             recorrente e o lembrete sai sozinho.
           </p>
         </div>

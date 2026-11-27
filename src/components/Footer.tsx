@@ -20,7 +20,13 @@ export function Footer({ search }: FooterProps) {
     <footer className="rodape">
       <div className="conteudo">
         <div className="marca">
-          <img src="/images/logo.svg" alt="MetaFit" width={103} height={30} loading="lazy" />
+          <img
+            src="/images/youfit-logo-full.webp"
+            alt="YouFit - Tecnologia, Treino e Bem-Estar"
+            width={206}
+            height={52}
+            loading="lazy"
+          />
           <p>
             Treinos, dietas, gestão de alunos, cobrança automática e controle financeiro em um só
             lugar.
@@ -30,7 +36,7 @@ export function Footer({ search }: FooterProps) {
               href={INSTAGRAM_URL}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Instagram da MetaFit"
+              aria-label="Instagram da YouFit"
             >
               <IconInstagram />
             </a>
@@ -38,7 +44,7 @@ export function Footer({ search }: FooterProps) {
               href={TIKTOK_URL}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="TikTok da MetaFit"
+              aria-label="TikTok da YouFit"
             >
               <IconTikTok />
             </a>
@@ -61,12 +67,12 @@ export function Footer({ search }: FooterProps) {
 
         <div className="coluna">
           <span className="titulo">Fale conosco</span>
-          <a href="mailto:contato@metafit.cc">contato@metafit.cc</a>
+          <a href="mailto:contato@youfit.cc">contato@youfit.cc</a>
           <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
             WhatsApp: +55 12 98176-1453
           </a>
           <div className="empresa">
-            <span>METAFIT NUTRIÇÃO E EDUCAÇÃO FÍSICA LTDA</span>
+            <span>YOUFIT NUTRIÇÃO E EDUCAÇÃO FÍSICA LTDA</span>
             <span>CNPJ: 39.695.851/0001-31</span>
             <span>São José dos Campos, São Paulo</span>
           </div>
@@ -74,7 +80,7 @@ export function Footer({ search }: FooterProps) {
       </div>
 
       <div className="base">
-        <span>© 2026 MetaFit. Todos os direitos reservados.</span>
+        <span>© 2026 YouFit. Todos os direitos reservados.</span>
       </div>
     </footer>
   );

@@ -9,14 +9,14 @@ interface FaqItem {
 
 const QUESTIONS: FaqItem[] = [
   {
-    pergunta: 'A MetaFit cobra taxa ou porcentagem sobre os meus alunos?',
+    pergunta: 'A YouFit cobra taxa ou porcentagem sobre os meus alunos?',
     resposta:
-      'Não. Você paga só a mensalidade do seu plano, a partir de R$ 67/mês, sem taxa por aluno e sem ficar com uma parte do que você fatura. A única taxa a mais é a do MetaFit Pay, e ela só existe se você escolher receber dos alunos por ele: cada pagamento tem uma taxa de processamento, como em qualquer maquininha, e o restante cai no seu saldo. Se preferir receber por fora (Pix direto, transferência ou outra plataforma), é só registrar o pagamento no painel e a MetaFit não fica com nada.',
+      'Não. Você paga só a mensalidade do seu plano, a partir de R$ 67/mês, sem taxa por aluno e sem ficar com uma parte do que você fatura. A única taxa a mais é a do YouFit Pay, e ela só existe se você escolher receber dos alunos por ele: cada pagamento tem uma taxa de processamento, como em qualquer maquininha, e o restante cai no seu saldo. Se preferir receber por fora (Pix direto, transferência ou outra plataforma), é só registrar o pagamento no painel e a YouFit não fica com nada.',
   },
   {
-    pergunta: 'Como faço para trazer meus alunos para a MetaFit?',
+    pergunta: 'Como faço para trazer meus alunos para a YouFit?',
     resposta:
-      'Você não precisa fazer nada. A nossa equipe faz a migração dos seus alunos para você, de forma rápida e sem dor de cabeça, e você já começa com tudo pronto na MetaFit.',
+      'Você não precisa fazer nada. A nossa equipe faz a migração dos seus alunos para você, de forma rápida e sem dor de cabeça, e você já começa com tudo pronto na YouFit.',
   },
   {
     pergunta: 'Dá para colocar minha equipe na mesma conta?',
@@ -24,9 +24,9 @@ const QUESTIONS: FaqItem[] = [
       'Dá. No plano Elite você cadastra colaboradores e todo mundo trabalha na mesma operação, sem precisar dividir login. E você acompanha a produtividade de cada funcionário num painel próprio para isso.',
   },
   {
-    pergunta: 'O que é o MetaFit?',
+    pergunta: 'O que é o YouFit?',
     resposta:
-      'O MetaFit é a plataforma de gestão de consultoria fitness focada em fazer você faturar mais todos os meses. Prescrição de treinos e dietas, acompanhamento de alunos, cobrança automática e controle financeiro, tudo em um lugar só.',
+      'O YouFit é a plataforma de gestão de consultoria fitness focada em fazer você faturar mais todos os meses. Prescrição de treinos e dietas, acompanhamento de alunos, cobrança automática e controle financeiro, tudo em um lugar só.',
   },
   {
     pergunta: 'O que é o app com marca própria?',
@@ -36,7 +36,7 @@ const QUESTIONS: FaqItem[] = [
   {
     pergunta: 'É difícil de configurar?',
     resposta:
-      'Não. O MetaFit foi construído para ser simples: você consegue ter sua operação rodando em poucas horas. Se precisar de ajuda, nosso suporte está disponível por chat, e-mail e WhatsApp.',
+      'Não. O YouFit foi construído para ser simples: você consegue ter sua operação rodando em poucas horas. Se precisar de ajuda, nosso suporte está disponível por chat, e-mail e WhatsApp.',
   },
   {
     pergunta: 'Meus dados e os dos meus clientes estão seguros?',

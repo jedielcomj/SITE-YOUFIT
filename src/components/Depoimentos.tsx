@@ -53,7 +53,7 @@ const TESTIMONIALS: Testimonial[] = [
     cargo: 'Personal online · 120 alunos',
     foto: '/imagens/rqj4z201m6vivzui-depoimento-fernanda-alves.webp',
     texto:
-      '“Quando vi o relatório levei um susto: tinha uns R$ 3 mil por mês de aluno atrasado que eu nem lembrava. Só isso já paga a MetaFit com sobra.”',
+      '“Quando vi o relatório levei um susto: tinha uns R$ 3 mil por mês de aluno atrasado que eu nem lembrava. Só isso já paga a YouFit com sobra.”',
   },
 ];
 
@@ -72,7 +72,7 @@ export function Depoimentos({ search }: DepoimentosProps) {
       <div className="texto">
         <span className="selo">Resultados reais</span>
         <h2>
-          Quem usa a <span className="realce">MetaFit</span> não volta para as planilhas
+          Quem usa a <span className="realce">YouFit</span> não volta para as planilhas
         </h2>
         <p>
           Mais alunos e mais tempo livre, sem viver no WhatsApp cobrando. Veja quem já fez a troca.
