@@ -626,13 +626,127 @@
 }
 
 /* =========================================================
+   2.5. TRUST BADGES (.confianca)
+========================================================= */
+.confianca {
+  display: flex;
+  position: relative;
+  width: 100%;
+  padding: 28px 24px;
+  justify-content: center;
+  background: linear-gradient(180deg, var(--cor-preto) 0%, var(--cor-fundo) 100%);
+  border-top: 1px solid var(--cor-linha);
+  border-bottom: 1px solid var(--cor-linha);
+}
+
+.confianca .conteudo {
+  width: 100%;
+  max-width: 1120px;
+}
+
+.confianca .lista {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  list-style: none;
+}
+
+.confianca .item {
+  display: flex;
+  padding: 16px 18px;
+  align-items: center;
+  gap: 14px;
+  background: linear-gradient(160deg, var(--cor-vidro-forte), var(--cor-vidro));
+  border: 1px solid var(--cor-linha);
+  border-radius: var(--raio-medio);
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.confianca .item:hover {
+  border-color: var(--cor-linha-destaque);
+  transform: translateY(-2px);
+}
+
+.confianca .emblema {
+  display: flex;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  color: var(--cor-destaque-viva);
+  background: var(--cor-vidro-destaque);
+  border: 1px solid var(--cor-linha-destaque);
+  border-radius: var(--raio-pequeno);
+}
+
+.confianca .emblema .icone {
+  width: 21px;
+  height: 21px;
+}
+
+.confianca .texto {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.confianca .texto strong {
+  font-family: var(--bold);
+  font-size: var(--f1);
+  color: var(--cor-texto);
+  line-height: 1.25;
+}
+
+.confianca .texto span {
+  font-family: var(--light);
+  font-size: var(--f0);
+  color: var(--cor-suave);
+  line-height: 1.35;
+}
+
+@media screen and (max-width: 1000px) {
+  .confianca {
+    padding: 24px 20px;
+  }
+
+  .confianca .lista {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .confianca .item {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .confianca .emblema {
+    width: 38px;
+    min-width: 38px;
+    height: 38px;
+  }
+
+  .confianca .emblema .icone {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+@media screen and (max-width: 540px) {
+  .confianca .lista {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
    3. APPS CONVERGENCE (.apps)
 ========================================================= */
 .apps {
   display: flex;
   position: relative;
   width: 100%;
-  padding: 40px 24px 110px;
+  padding: 72px 24px 110px;
   flex-direction: column;
   align-items: center;
   overflow: hidden;

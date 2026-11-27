@@ -6,6 +6,7 @@
 import React, { useEffect, useState } from 'react';
 import { Apps } from './components/Apps';
 import { Cartas } from './components/Cartas';
+import { Confianca } from './components/Confianca';
 import { Depoimentos } from './components/Depoimentos';
 import { Faq } from './components/Faq';
 import { Final } from './components/Final';
@@ -30,6 +31,7 @@ export default function App() {
       <Header search={search} />
       <main>
         <Hero search={search} />
+        <Confianca />
         <Apps />
         <Cartas />
         <Pay />
