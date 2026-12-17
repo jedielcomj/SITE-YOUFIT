@@ -1,12 +1,16 @@
 import React from 'react';
-import { appendUtmParams, TRIAL_CHECKOUT_URL, WHATSAPP_URL } from '../utils/utm';
+import { appendUtmParams, TRIAL_CHECKOUT_URL } from '../utils/utm';
+import { PRO, PRO_URL } from '../config';
+import { Contato } from './Contato';
 import { IconCheck, YouFitMark } from './Icons';
 
 interface FinalProps {
   search: string;
 }
 
-const GUARANTEES = ['10 dias grátis', 'Sem fidelidade', 'Cancele pelo painel'];
+const GUARANTEES = PRO
+  ? ['Alunos num painel só', 'Sem loja para o aluno', 'Contato direto com a gente']
+  : ['14 dias grátis', 'Sem loja de aplicativos', 'Treino guardado'];
 
 export function Final({ search }: FinalProps) {
   const checkoutUrl = appendUtmParams(TRIAL_CHECKOUT_URL, search);
@@ -20,19 +24,30 @@ export function Final({ search }: FinalProps) {
         </span>
         <span className="selo">Bora?</span>
         <h2>
-          Coloque sua consultoria no <span className="realce">automático</span>
+          {PRO ? 'Deixe seus alunos ' : 'Seu próximo treino '}
+          <span className="realce">{PRO ? 'num painel só' : 'no seu celular'}</span>
         </h2>
         <p>
-          Teste por 10 dias com todas as ferramentas desbloqueadas. Sem fidelidade e sem multa:
-          você cancela quando quiser, direto pelo painel.
+          {PRO
+            ? 'Conte quantos alunos você atende. Se for uma academia, fale sobre ela com a gente.'
+            : 'Teste 14 dias grátis. Seu cadastro pode passar por aprovação antes do primeiro acesso.'}
         </p>
         <div className="acoes">
-          <a className="botao" href={checkoutUrl}>
-            Testar grátis por 10 dias
-          </a>
-          <a className="botao vidro" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
-            Falar no WhatsApp
-          </a>
+          {PRO ? (
+            <>
+              <Contato />
+              <Contato texto="Falar sobre a minha academia" classe="botao vidro" />
+            </>
+          ) : (
+            <>
+              <a className="botao" href={checkoutUrl}>
+                Testar 14 dias grátis
+              </a>
+              <a className="botao vidro" href={PRO_URL}>
+                Sou Personal ou academia
+              </a>
+            </>
+          )}
         </div>
         <ul className="garantias">
           {GUARANTEES.map((g) => (

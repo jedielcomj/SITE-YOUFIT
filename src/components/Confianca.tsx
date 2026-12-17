@@ -1,5 +1,6 @@
 import React from 'react';
-import { Award, CreditCard, Lock, ShieldCheck } from 'lucide-react';
+import { Award, ClipboardList, Lock, PlayCircle, Smartphone, Users } from 'lucide-react';
+import { PRO } from '../config';
 import { motion } from 'motion/react';
 
 interface TrustBadge {
@@ -8,32 +9,23 @@ interface TrustBadge {
   Icon: React.ComponentType<{ className?: string; 'aria-hidden'?: boolean }>;
 }
 
-const TRUST_BADGES: TrustBadge[] = [
-  {
-    titulo: 'Pagamento Seguro',
-    detalhe: 'Checkout criptografado com SSL 256-bit',
-    Icon: Lock,
-  },
-  {
-    titulo: 'Dados Protegidos',
-    detalhe: 'Conformidade LGPD e backup em nuvem',
-    Icon: ShieldCheck,
-  },
-  {
-    titulo: 'Pix & Cartão Automáticos',
-    detalhe: 'Cobrança recorrente sem taxa oculta',
-    Icon: CreditCard,
-  },
-  {
-    titulo: '10 Dias de Teste Grátis',
-    detalhe: 'Sem fidelidade e cancele quando quiser',
-    Icon: Award,
-  },
-];
+const TRUST_BADGES: TrustBadge[] = PRO
+  ? [
+      { titulo: 'Um painel só', detalhe: 'Todos os alunos reunidos', Icon: Users },
+      { titulo: 'Precisam de você', detalhe: 'Mensalidade e aluno sem treinar', Icon: ClipboardList },
+      { titulo: 'Sem loja', detalhe: 'O aluno instala pelo navegador', Icon: Smartphone },
+      { titulo: 'Privacidade', detalhe: 'Termos e política publicados', Icon: Lock },
+    ]
+  : [
+      { titulo: '14 dias grátis', detalhe: 'Para testar antes de assinar', Icon: Award },
+      { titulo: 'Vídeos de execução', detalhe: 'Veja o movimento antes da série', Icon: PlayCircle },
+      { titulo: 'Sem loja', detalhe: 'Instala pelo navegador do celular', Icon: Smartphone },
+      { titulo: 'Privacidade', detalhe: 'Termos e política publicados', Icon: Lock },
+    ];
 
 export function Confianca() {
   return (
-    <section className="confianca" aria-label="Selos de confiança e segurança">
+    <section className="confianca" aria-label="Destaques">
       <div className="conteudo">
         <ul className="lista">
           {TRUST_BADGES.map(({ titulo, detalhe, Icon }, idx) => (

@@ -1,10 +1,14 @@
 import React from 'react';
 import { IconArrowRight } from './Icons';
+import {
+  AlarmClock, Calendar, ClipboardList, Cloud, FileSpreadsheet, FileText, Mail, MessageCircle,
+  NotebookPen, PlayCircle, Printer, Ruler, StickyNote, Calculator,
+} from 'lucide-react';
+import { PRO } from '../config';
 
 interface FloatingApp {
   name: string;
-  image?: string;
-  isSvgDoc?: boolean;
+  Icon: React.ComponentType;
   x: string;
   y: string;
   xm: string;
@@ -17,8 +21,8 @@ interface FloatingApp {
 
 const FLOATING_APPS: FloatingApp[] = [
   {
-    name: 'Planilhas',
-    image: '/imagens/3monbtcpa14amc4z-app-planilhas2.webp',
+    name: 'Planilha',
+    Icon: FileSpreadsheet,
     x: '-390px',
     y: '-150px',
     xm: '-110px',
@@ -29,8 +33,8 @@ const FLOATING_APPS: FloatingApp[] = [
     c: '#FF6B6B',
   },
   {
-    name: 'Excel',
-    image: '/imagens/vkj9k94p01q21cmk-app-excel3.webp',
+    name: 'Calculadora',
+    Icon: Calculator,
     x: '-205px',
     y: '-190px',
     xm: '-42px',
@@ -41,8 +45,8 @@ const FLOATING_APPS: FloatingApp[] = [
     c: '#8B5CF6',
   },
   {
-    name: 'Google Docs',
-    isSvgDoc: true,
+    name: 'Texto',
+    Icon: FileText,
     x: '10px',
     y: '-200px',
     xm: '42px',
@@ -53,8 +57,8 @@ const FLOATING_APPS: FloatingApp[] = [
     c: '#F59E0B',
   },
   {
-    name: 'Documentos',
-    image: '/imagens/zhh8217hwlfz5mfz-app-docs2.webp',
+    name: 'Impresso',
+    Icon: Printer,
     x: '225px',
     y: '-175px',
     xm: '0px',
@@ -65,8 +69,8 @@ const FLOATING_APPS: FloatingApp[] = [
     c: '#EC4899',
   },
   {
-    name: 'Formulários',
-    image: '/imagens/o8q695qgnbd7nwkn-app-forms2.webp',
+    name: 'Formulário',
+    Icon: ClipboardList,
     x: '400px',
     y: '-160px',
     xm: '110px',
@@ -77,8 +81,8 @@ const FLOATING_APPS: FloatingApp[] = [
     c: '#06B6D4',
   },
   {
-    name: 'WhatsApp',
-    image: '/imagens/9d7p241awbgvb7re-app-whatsapp.webp',
+    name: 'Conversa',
+    Icon: MessageCircle,
     x: '-100px',
     y: '115px',
     xm: '-42px',
@@ -90,7 +94,7 @@ const FLOATING_APPS: FloatingApp[] = [
   },
   {
     name: 'PDF',
-    image: '/imagens/nmsz12zpyl74vk03-app-pdf3.webp',
+    Icon: StickyNote,
     x: '100px',
     y: '115px',
     xm: '42px',
@@ -101,8 +105,8 @@ const FLOATING_APPS: FloatingApp[] = [
     c: '#6366F1',
   },
   {
-    name: 'Armazenamento',
-    image: '/imagens/6bde61r7cu3w527v-app-armazenamento4.webp',
+    name: 'Arquivos',
+    Icon: Cloud,
     x: '250px',
     y: '25px',
     xm: '135px',
@@ -114,7 +118,7 @@ const FLOATING_APPS: FloatingApp[] = [
   },
   {
     name: 'Agenda',
-    image: '/imagens/qo5ue069mppc4rgt-app-agenda3.webp',
+    Icon: Calendar,
     x: '455px',
     y: '-15px',
     xm: '135px',
@@ -125,8 +129,8 @@ const FLOATING_APPS: FloatingApp[] = [
     c: '#A855F7',
   },
   {
-    name: 'Caderninho',
-    image: '/imagens/6scnel96npn630d8-app-caderno.webp',
+    name: 'Caderno',
+    Icon: NotebookPen,
     x: '-320px',
     y: '185px',
     xm: '-95px',
@@ -137,8 +141,8 @@ const FLOATING_APPS: FloatingApp[] = [
     c: '#EAB308',
   },
   {
-    name: 'App do banco',
-    image: '/imagens/h1crbe07zt05kb2s-app-banco.webp',
+    name: 'Cronômetro',
+    Icon: AlarmClock,
     x: '-440px',
     y: '20px',
     xm: '-135px',
@@ -149,8 +153,8 @@ const FLOATING_APPS: FloatingApp[] = [
     c: '#3B82F6',
   },
   {
-    name: 'Banco',
-    image: '/imagens/xbehgp2vipgqf38p-app-banco2.webp',
+    name: 'Medidas',
+    Icon: Ruler,
     x: '-250px',
     y: '30px',
     xm: '-135px',
@@ -162,7 +166,7 @@ const FLOATING_APPS: FloatingApp[] = [
   },
   {
     name: 'E-mail',
-    image: '/imagens/dgdhaw6zcmpic5qa-app-email.webp',
+    Icon: Mail,
     x: '260px',
     y: '185px',
     xm: '95px',
@@ -173,8 +177,8 @@ const FLOATING_APPS: FloatingApp[] = [
     c: '#F43F5E',
   },
   {
-    name: 'Mercado Pago',
-    image: '/imagens/428b6gfim5irqc1g-app-mercado-pago.webp',
+    name: 'Vídeo solto',
+    Icon: PlayCircle,
     x: '400px',
     y: '145px',
     xm: '0px',
@@ -190,13 +194,15 @@ export function Apps() {
   return (
     <section className="apps" id="recursos">
       <div className="topo" id="apps">
-        <span className="selo">Um app no lugar de quatorze</span>
+        <span className="selo">Um app no lugar de vários</span>
         <h2>
-          Aluno em <span className="realce">planilha</span>?
+          {PRO ? 'Aluno em ' : 'Treino em '}
+          <span className="realce">{PRO ? 'planilha' : 'print de tela'}</span>?
         </h2>
         <p>
-          Planilha para cobrança, Forms para as perguntas, PDF para o treino, WhatsApp todo
-          bagunçado e agenda no caderninho. A YouFit junta tudo isso em um lugar só.
+          {PRO
+            ? 'Planilha de alunos, PDF para o treino, mensagem perdida e agenda no caderno. O YouFit reúne os alunos e os treinos em um painel.'
+            : 'Foto da ficha, vídeo salvo em outro lugar, carga anotada no bloco de notas. O YouFit junta o seu treino em um lugar só.'}
         </p>
       </div>
 
@@ -220,29 +226,8 @@ export function Apps() {
               } as React.CSSProperties
             }
           >
-            <span className={item.isSvgDoc ? 'bloco' : 'cheio bloco'}>
-              {item.isSvgDoc ? (
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.7"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M6 3h8l4 4v14H6z" />
-                  <path d="M14 3v4h4M9 11h6M9 14h6M9 17h4" />
-                </svg>
-              ) : (
-                <img
-                  src={item.image}
-                  alt=""
-                  width={160}
-                  height={160}
-                  loading="lazy"
-                  decoding="async"
-                />
-              )}
+            <span className="bloco">
+              <item.Icon />
             </span>
             <span className="nome">{item.name}</span>
           </div>
@@ -266,7 +251,7 @@ export function Apps() {
       </div>
 
       <p className="conta">
-        <s>14 apps abertos</s>
+        <s>Tudo espalhado</s>
         <IconArrowRight />
         <strong>1 YouFit</strong>
       </p>

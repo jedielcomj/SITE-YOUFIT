@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { appendUtmParams, TRIAL_CHECKOUT_URL } from '../utils/utm';
+import { PRO, SHOW_PRICES, SHOW_SMOKE } from '../config';
+import { Contato } from './Contato';
 
 interface HeroProps {
   search: string;
@@ -14,11 +16,6 @@ export function Hero({ search }: HeroProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [videoVisible, setVideoVisible] = useState(false);
-  const [athleteSrc, setAthleteSrc] = useState('/imagens/youfit-atleta.webp');
-  const [athleteSrcSet, setAthleteSrcSet] = useState<string | undefined>(
-    '/imagens/youfit-atleta-320.webp 320w, /imagens/youfit-atleta-460.webp 460w, /imagens/youfit-atleta.webp 622w'
-  );
-
   const checkoutUrl = appendUtmParams(TRIAL_CHECKOUT_URL, search);
 
   useEffect(() => {
@@ -30,7 +27,7 @@ export function Hero({ search }: HeroProps) {
     const lowBandwidth = Boolean(conn && (conn.saveData || /2g|3g/.test(conn.effectiveType || '')));
     const canPlay = video.canPlayType('video/mp4; codecs="avc1.4D401F"');
 
-    if (prefersReducedMotion || lowBandwidth || !canPlay) {
+    if (!SHOW_SMOKE || prefersReducedMotion || lowBandwidth || !canPlay) {
       return;
     }
 
@@ -160,42 +157,51 @@ export function Hero({ search }: HeroProps) {
         </svg>
         <img
           className="atleta"
-          src={athleteSrc}
-          srcSet={athleteSrcSet}
-          sizes="(max-width: 1000px) 244px, 35vh"
+          src={PRO ? '/imagens/app/painel-celular.svg' : '/imagens/app/hoje.svg'}
           alt=""
-          width={622}
-          height={1200}
+          width={560}
+          height={1235}
           fetchPriority="high"
-          onError={() => {
-            setAthleteSrcSet(undefined);
-            setAthleteSrc('/assets/aistudio/Gemini_Generated_Image_cpt46rcpt46rcpt4_905072fc.jpg');
-          }}
         />
       </div>
 
       <div className="topo">
-        <h1>
-          A plataforma que organiza sua <span className="realce">consultoria online</span>
-        </h1>
-        <p>
-          Cobrança automática, formulários, controle de alunos, treino, dieta, controle financeiro e
-          muito mais.
-        </p>
-        <p className="reforco">
-          Atenda 100 alunos com a mesma facilidade que atende 10. Tchau Excel, Google Drive e PDFs
-          soltos.
-        </p>
-        <div className="acoes">
-          <a className="botao" href={checkoutUrl}>
-            Teste grátis
-          </a>
-          <span className="nota celular">10 dias grátis, cancele quando quiser.</span>
-          <a className="botao vidro" href="#planos">
-            Ver planos
-          </a>
-        </div>
-        <span className="nota computador">10 dias grátis, cancele quando quiser.</span>
+        {PRO ? (
+          <>
+            <h1>
+              Para Personals e <span className="realce">para academias</span>
+            </h1>
+            <p>Monte o treino, veja quem precisa de atenção e deixe tudo pronto no celular do aluno.</p>
+            <p className="reforco">Seus alunos organizados num painel só.</p>
+            <div className="acoes">
+              <Contato />
+              <a className="botao vidro" href="#recursos">
+                Ver recursos
+              </a>
+            </div>
+          </>
+        ) : (
+          <>
+            <h1>
+              Um treino montado para você, <span className="realce">no seu celular</span>
+            </h1>
+            <p>
+              Responda o formulário, receba seu treino montado por IA e siga com vídeo, descanso e
+              registro de carga. Teste 14 dias grátis.
+            </p>
+            <p className="reforco">Seu cadastro pode passar por aprovação antes do primeiro acesso.</p>
+            <div className="acoes">
+              <a className="botao" href={checkoutUrl}>
+                Testar 14 dias grátis
+              </a>
+              <span className="nota celular">Instala pelo navegador, sem loja.</span>
+              <a className="botao vidro" href={SHOW_PRICES ? '#planos' : '#app'}>
+                {SHOW_PRICES ? 'Ver planos' : 'Ver o app'}
+              </a>
+            </div>
+            <span className="nota computador">Instala pelo navegador, sem loja.</span>
+          </>
+        )}
       </div>
     </section>
   );

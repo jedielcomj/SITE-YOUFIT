@@ -2,18 +2,19 @@ import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { BrowserLockIcon, IconArrowRight, IconCheck, StatusSignalIcons, YouFitMark } from './Icons';
 
+// Dados fictícios.
 const PAYMENTS = [
-  { nome: 'Julia Buckoski', produto: 'Plano Trimestral', valor: 'R$ 549,00' },
-  { nome: 'Ana Paula', produto: 'Plano Hipertrofia 3M', valor: 'R$ 297,00' },
-  { nome: 'Marco Antônio', produto: 'Consultoria Mensal', valor: 'R$ 189,00' },
+  { nome: 'Aluno 1', situacao: 'Mensalidade vencida' },
+  { nome: 'Aluno 2', situacao: 'Vence em 3 dias' },
+  { nome: 'Aluno 5', situacao: 'Mensalidade em dia' },
 ];
 
 const WHEN_LABELS = ['agora', 'há 1 min', 'há 3 min'];
 
 const PAY_BULLETS = [
-  'Cobrança recorrente todo mês, sem você lembrar ninguém',
-  'Saldo disponível e pendente atualizados na hora',
-  'Pagamentos manuais registrados no mesmo painel',
+  'Quem está com a mensalidade vencida ou perto de vencer',
+  'Quantos alunos estão ativos e quantos estão inadimplentes',
+  'Vencimento e valor no cadastro de cada aluno',
 ];
 
 export function Pay() {
@@ -36,12 +37,10 @@ export function Pay() {
     <section className="pay" id="pay">
       <div className="conteudo">
         <div className="texto">
-          <span className="selo">Recebimento automático</span>
-          <h2>O dinheiro do aluno cai sozinho na sua conta</h2>
+          <span className="selo">Mensalidades</span>
+          <h2>Saiba quem está em dia sem abrir planilha</h2>
           <p>
-            O aluno paga por Pix ou cartão pelo YouFit Pay e o valor entra no seu saldo sem você
-            cobrar ninguém. No painel você vê o que já está pronto para saque, o que ainda vai
-            liberar e quem pagou.
+            O painel reúne o vencimento e o valor de cada aluno e separa quem precisa de atenção.
           </p>
           <ul>
             {PAY_BULLETS.map((item) => (
@@ -53,8 +52,8 @@ export function Pay() {
               </li>
             ))}
           </ul>
-          <a className="link" href="#planos">
-            Automatize as cobranças da sua consultoria
+          <a className="link" href="#final">
+            Falar sobre o seu painel
             <IconArrowRight />
           </a>
         </div>
@@ -80,9 +79,9 @@ export function Pay() {
                       <b>YouFit</b>
                       <small>{WHEN_LABELS[0]}</small>
                     </span>
-                    <strong>Pagamento recebido</strong>
+                    <strong>Precisa de você</strong>
                     <span className="msg">
-                      {current.nome} · {current.produto} · + {current.valor}
+                      {current.nome} · {current.situacao}
                     </span>
                   </span>
                 </motion.div>
@@ -96,10 +95,10 @@ export function Pay() {
                   <StatusSignalIcons />
                 </div>
                 <img
-                  src="/imagens/ighi5rz5oj0q2bhb-claro-financeiro-celular.webp"
-                  alt="Financeiro da YouFit no celular com saldo disponível, saldo pendente e os pagamentos dos alunos"
+                  src="/imagens/app/painel-celular.svg"
+                  alt="Painel ilustrativo no celular com alunos ativos, inadimplentes e quem precisa de atenção"
                   width={900}
-                  height={1602}
+                  height={1981}
                   loading="lazy"
                   decoding="async"
                 />
@@ -119,12 +118,12 @@ export function Pay() {
                 </span>
                 <span className="endereco">
                   <BrowserLockIcon />
-                  app.youfit.cc/financeiro
+                  youfit-indie.vercel.app
                 </span>
               </div>
               <img
-                src="/imagens/n4j9ck7zhgwx58t5-claro-financeiro-desktop.webp"
-                alt="Painel Financeiro da YouFit no computador com saldos, botões de saque e a lista de transações dos alunos"
+                src="/imagens/app/painel-desktop.svg"
+                alt="Painel ilustrativo no computador com a situação das mensalidades"
                 width={1600}
                 height={1000}
                 loading="lazy"
@@ -150,9 +149,9 @@ export function Pay() {
                       <b>YouFit</b>
                       <small>{WHEN_LABELS[0]}</small>
                     </span>
-                    <strong>Pagamento recebido</strong>
+                    <strong>Precisa de você</strong>
                     <span className="msg">
-                      {current.nome} comprou {current.produto} · + {current.valor}
+                      {current.nome} · {current.situacao}
                     </span>
                   </span>
                 </motion.div>

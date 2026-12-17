@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { StatusSignalIcons, YouFitMark } from './Icons';
+import { PRO, SHOW_SLIDER } from '../config';
 
 interface CardItem {
   num: string;
@@ -17,100 +18,82 @@ interface CardItem {
   inversa?: boolean;
 }
 
-const CARDS: CardItem[] = [
+const TODAS: (Omit<CardItem, 'num' | 'inversa'> & { soAluno?: boolean })[] = [
   {
-    num: '01',
     tipo: 'tela',
-    titulo: 'Dashboard',
-    imagem: '/imagens/youfit-dashboard.webp',
-    reserva: '/assets/aistudio/image_68706cd1.png',
-    alt: 'Tela inicial do app YouFit com fichas de treino, referências gerais e semana de treinos',
-    texto:
-      'Tudo do dia numa tela só: treino, dieta, hidratação e próximos treinos. O aluno abre o app e sabe exatamente o que fazer hoje, sem depender de mensagem sua.',
+    titulo: 'Treino de hoje',
+    imagem: '/imagens/app/hoje.svg',
+    alt: 'Tela ilustrativa com o treino de hoje e a semana de treinos',
+    texto: 'Semana à vista: saiba o que treinar hoje, acompanhe a sua sequência e comece com um toque.',
   },
   {
-    num: '02',
     tipo: 'tela',
-    inversa: true,
-    titulo: 'Tela de treino',
-    imagem: '/imagens/k7t2thumbsl1-claro-treino-lista.webp',
-    reserva: '/imagens/reserva/screen-3.jpeg',
-    alt: 'Treino A de quadríceps com os exercícios do dia e um bi-set',
-    texto:
-      'O treino do dia do jeito que você prescreveu: exercícios em ordem, bi-sets e observações. O aluno abre o app, vê o que tem para hoje e começa com um toque.',
+    titulo: 'Lista do treino',
+    imagem: '/imagens/app/lista.svg',
+    alt: 'Tela ilustrativa com os exercícios do treino A',
+    texto: 'Os exercícios do dia em ordem, com séries, repetições e o vídeo de cada um que tiver.',
   },
   {
-    num: '03',
     tipo: 'tela',
-    titulo: 'Registro das séries',
-    imagem: '/imagens/k7t2thumbss1-claro-treino-serie.webp',
-    reserva: '/imagens/reserva/screen-3.jpeg',
-    alt: 'Série em andamento com carga, repetições e a série anterior para comparar',
-    texto:
-      'A cada série, o aluno anota a carga e as repetições que fez e marca como concluída, vendo o que fez na última vez para tentar superar. Você acompanha a evolução de carga sem precisar perguntar.',
+    titulo: 'Treino guiado',
+    imagem: '/imagens/app/serie.svg',
+    alt: 'Tela ilustrativa de uma série com repetições, carga e descanso',
+    texto: 'O app conta o descanso e guarda a carga usada em cada exercício.',
   },
   {
-    num: '04',
     tipo: 'tela',
-    inversa: true,
-    titulo: 'Tela de dieta',
-    imagem: '/imagens/nvrqr3ew6m7vaya0-claro-dieta.webp',
-    reserva: '/imagens/reserva/screen-5.jpeg',
-    alt: 'Dieta do aluno com refeições do dia, calorias e macros de cada uma',
-    texto:
-      'Refeições, macros, substituições e recados do treinador dentro do app. Chega de PDF perdido na conversa do WhatsApp.',
+    soAluno: true,
+    titulo: 'Foto da refeição',
+    imagem: '/imagens/app/refeicao.svg',
+    alt: 'Tela ilustrativa com a estimativa de uma refeição',
+    texto: 'Só no plano PRO: uma estimativa a partir da foto, para ajudar no dia a dia. Não substitui nutricionista.',
   },
   {
-    num: '05',
     tipo: 'tela',
-    titulo: 'Substituições',
-    imagem: '/imagens/8wtzc0j4e4g06ly1-claro-substituicao-almoco.webp',
-    reserva: '/imagens/nvrqr3ew6m7vaya0-claro-dieta.webp',
-    alt: 'Opções de troca no almoço: peito de frango por carne moída, tilápia ou peito de peru',
-    texto:
-      'Enjoou do frango? O aluno toca no alimento e vê as trocas que você já deixou aprovadas, na quantidade certa: patinho, tilápia ou peito de peru. A dieta continua no plano e você não recebe mais aquela mensagem perguntando o que pode comer no lugar.',
+    titulo: 'Troca de exercício',
+    imagem: '/imagens/app/troca.svg',
+    alt: 'Tela ilustrativa trocando o supino reto por supino com halteres',
+    texto: 'Aparelho ocupado? Troque o exercício por outro parecido no próprio treino.',
   },
   {
-    num: '06',
-    tipo: 'filmado',
-    inversa: true,
-    titulo: 'Biomecânica',
-    imagem: '/imagens/z40dy68o70dzazom-claro-video-supino-3.webp',
-    video: '/videos/7uyck1b36uynvtrk-supino-inclinado.mp4',
-    poster: '/imagens/4hoouve4903mk5wr-supino-poster.webp',
-    alt: 'Vídeo de execução do supino inclinado máquina enviado pelo treinador',
-    texto:
-      'Cada exercício com vídeo de execução e orientação de técnica. O aluno treina certo mesmo longe de você, e erra muito menos.',
+    tipo: 'tela',
+    titulo: 'Vídeos de execução',
+    imagem: '/imagens/app/video.svg',
+    alt: 'Quadro de vídeo ilustrativo de um supino reto',
+    texto: 'Veja o movimento antes de começar a série.',
   },
   {
-    num: '07',
     tipo: 'avisos',
-    titulo: 'Notificações',
-    texto:
-      'Treino liberado, dieta atualizada, pagamento confirmado: o aluno e você são avisados na hora, sem ninguém precisar mandar mensagem.',
+    titulo: 'Avisos',
+    texto: 'Treino novo e recados chegam no celular, para quem ativar os avisos.',
   },
+  ...(SHOW_SLIDER
+    ? [
+        {
+          tipo: 'slider' as const,
+          titulo: 'Comparativo de fotos',
+          antes: '/imagens/app/antes.webp',
+          depois: '/imagens/app/depois.webp',
+          alt: 'Slider comparando a foto de antes e a de depois',
+          texto: 'Fotos lado a lado, com a data de cada uma.',
+        },
+      ]
+    : []),
   {
-    num: '08',
-    tipo: 'slider',
-    inversa: true,
-    titulo: 'Comparativo de fotos',
-    antes: '/imagens/zlotbbzaupte4xp8-claro-fotos-antes-julia.webp',
-    depois: '/imagens/6w3lllsgoxl5wtgw-claro-fotos-depois-julia.webp',
-    alt: 'Slider comparando a foto de antes e a de depois do aluno',
-    texto:
-      'Fotos de frente, lado e costas lado a lado, com peso e data. O aluno vê o resultado acontecendo, e resultado visível é o que faz ele renovar.',
-  },
-  {
-    num: '09',
     tipo: 'tela',
-    titulo: 'Histórico',
-    imagem: '/imagens/gtjfknunefz0cbwh-claro-historico.webp',
-    reserva: '/imagens/reserva/screen-4.jpeg',
-    alt: 'Histórico de treinos do aluno em calendário, com treinos e volume do mês',
-    texto:
-      'Treinos, dietas e manipulados anteriores guardados no perfil do aluno. A evolução completa em segundos, sem procurar em conversa antiga.',
+    titulo: 'Evolução em gráficos',
+    imagem: '/imagens/app/evolucao.svg',
+    alt: 'Gráfico ilustrativo de uma medida ao longo de seis semanas',
+    texto: 'Registre peso e medidas e veja como mudaram.',
   },
 ];
+
+// A academia vê o mesmo app do aluno, sem o que é só do plano avulso.
+const CARDS: CardItem[] = TODAS.filter((card) => !(PRO && card.soAluno)).map((card, i) => ({
+  ...card,
+  num: String(i + 1).padStart(2, '0'),
+  inversa: i % 2 === 1,
+}));
 
 interface LockNotification {
   quando: string;
@@ -119,10 +102,10 @@ interface LockNotification {
 }
 
 const NOTIFICATIONS: LockNotification[] = [
-  { quando: 'agora', titulo: 'Treino D liberado', texto: 'Seu treinador atualizou sua ficha' },
-  { quando: 'há 5 min', titulo: 'Plano alimentar atualizado', texto: 'Nova refeição às 10:00' },
-  { quando: 'há 30 min', titulo: 'Pagamento confirmado', texto: 'Plano mensal · R$ 297,00' },
-  { quando: 'ontem', titulo: 'Hora da foto de evolução', texto: 'Registre seu progresso desta semana' },
+  { quando: 'agora', titulo: 'Treino novo no ar', texto: 'Vem ver.' },
+  { quando: 'há 5 min', titulo: 'Aviso novo', texto: 'Abra o app para ler' },
+  { quando: 'há 30 min', titulo: 'Semana de treinos', texto: 'Seu treino de hoje está no app' },
+  { quando: 'ontem', titulo: 'Evolução', texto: 'Registre seu peso e suas medidas' },
 ];
 
 const REVERSE_NOTIFICATIONS = NOTIFICATIONS.slice().reverse();
@@ -384,17 +367,19 @@ export function Cartas() {
   return (
     <section ref={sectionRef} className={`cartas${reducedMotion ? ' parada' : ''}`} id="app">
       <div className="cabecalho movel">
-        <span className="selo">O app do aluno</span>
+        <span className="selo">{PRO ? 'Para academias' : 'O app do aluno'}</span>
         <h2>
-          Tudo que o seu aluno precisa, <span className="realce">num único app</span>
+          {PRO ? 'O app de treino para os alunos ' : 'Tudo que você precisa, '}
+          <span className="realce">{PRO ? 'da sua academia' : 'num único app'}</span>
         </h2>
       </div>
 
       <div ref={fixoRef} className="fixo">
         <div className="cabecalho">
-          <span className="selo">O app do aluno</span>
+          <span className="selo">{PRO ? 'Para academias' : 'O app do aluno'}</span>
           <h2>
-            Tudo que o seu aluno precisa, <span className="realce">num único app</span>
+            {PRO ? 'O app de treino para os alunos ' : 'Tudo que você precisa, '}
+            <span className="realce">{PRO ? 'da sua academia' : 'num único app'}</span>
           </h2>
         </div>
 
@@ -460,7 +445,7 @@ export function Cartas() {
                     <div ref={lockRef} className={`bloqueio${screenLit ? ' acesa' : ''}`}>
                       <span className="ilha" aria-hidden="true" />
                       <div className="status" aria-hidden="true">
-                        <span>Vivo</span>
+                        <span>YouFit</span>
                         <StatusSignalIcons />
                       </div>
                       <div className="relogio" aria-hidden="true">

@@ -1,10 +1,7 @@
-export const TRIAL_CHECKOUT_URL =
-  'https://checkout.metafit.cc/?plan=dd8706f4-b9a3-46c8-a40a-6601fe2988e7&trial=nocard';
+import { APP_URL } from '../config';
 
-export const LOGIN_URL = 'https://app.metafit.cc/login';
-export const WHATSAPP_URL = 'https://wa.me/5512981761453';
-export const INSTAGRAM_URL = 'https://www.instagram.com/metafit.cc';
-export const TIKTOK_URL = 'https://www.tiktok.com/@metafit.cc';
+export const TRIAL_CHECKOUT_URL = APP_URL;
+export const LOGIN_URL = APP_URL;
 
 export function appendUtmParams(baseUrl: string, search: string): string {
   if (!search || search.length <= 1) return baseUrl;

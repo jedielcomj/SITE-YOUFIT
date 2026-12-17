@@ -15,48 +15,12 @@ interface ChatMessage {
   lido?: boolean;
 }
 
+// Conversa fictícia: quem escreve é o Personal; o app só abre o WhatsApp do aluno.
 const SCRIPT: Omit<ChatMessage, 'id' | 'lido'>[] = [
-  {
-    lado: 'sai',
-    auto: true,
-    texto: '🎂 Feliz aniversário, Carol! Seu presente: 1 semana de treino bônus já liberada no app 🎁',
-    hora: '09:02',
-  },
-  {
-    lado: 'entra',
-    texto: 'Que surpresa incrível! Obrigada 😍🙏',
-    hora: '09:04',
-  },
-  {
-    lado: 'sai',
-    auto: true,
-    doc: { nome: 'Feedback semanal', info: 'Formulário · 6 perguntas · 2 min' },
-    texto: 'Oi Carol! Falta só o seu feedback da semana para eu ajustar o treino 📋',
-    hora: '10:15',
-  },
-  {
-    lado: 'entra',
-    texto: 'Respondido! ✅',
-    hora: '10:21',
-  },
-  {
-    lado: 'sai',
-    auto: true,
-    texto: '📈 Sua evolução do mês: -2,5 kg e +12% de carga no agachamento. Bora manter! 🔥',
-    hora: '18:30',
-  },
-  {
-    lado: 'entra',
-    texto: 'Tô muito feliz com o resultado 😭💪',
-    hora: '18:32',
-  },
-  {
-    lado: 'sai',
-    auto: true,
-    etiqueta: 'Mensagem pronta',
-    texto: '📸 Lembrete: amanhã é dia de mandar as fotos de check-in no app. Qualquer dúvida é só chamar!',
-    hora: '20:00',
-  },
+  { lado: 'sai', texto: 'Oi! Vi que faz uns dias que você não treina. Está tudo bem?', hora: '09:02' },
+  { lado: 'entra', texto: 'Semana corrida! Volto amanhã.', hora: '09:04' },
+  { lado: 'sai', texto: 'Combinado. Seu treino A está no app.', hora: '09:05' },
+  { lado: 'entra', texto: 'Obrigada! 💪', hora: '09:07' },
 ];
 
 export function Whats() {
@@ -158,15 +122,13 @@ export function Whats() {
       <div className="conteudo">
         <div className="lado">
           <div className="topo">
-            <span className="selo">Integração com WhatsApp</span>
+            <span className="selo">Contato com o aluno</span>
             <h2>
-              Seu <span className="zap">WhatsApp</span> trabalhando{' '}
-              <span className="realce">no automático</span>
+              Chame no <span className="zap">WhatsApp</span> <span className="realce">com um toque</span>
             </h2>
             <p>
-              Parabéns no aniversário, cobrança de formulário, avisos de evolução e mensagens prontas
-              saem sozinhos para o aluno. Você não digita nada e o aluno sente que você está sempre
-              por perto.
+              Aluno sem treinar aparece na lista, e o botão abre a conversa dele. Quem escreve a
+              mensagem é você.
             </p>
           </div>
         </div>
@@ -210,9 +172,9 @@ export function Whats() {
                   </svg>
                   <b>12</b>
                 </span>
-                <span className="foto">C</span>
+                <span className="foto">A</span>
                 <span className="contato">
-                  <b>Carol Mendes</b>
+                  <b>Aluno 3</b>
                   <small className={typing ? 'digitando' : ''}>
                     {typing ? 'digitando...' : 'online'}
                   </small>

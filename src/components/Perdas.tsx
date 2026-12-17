@@ -143,16 +143,7 @@ export function Perdas({ search }: PerdasProps) {
 
           <ul className="vazamentos">
             <li>
-              <span className="gota logo">
-                <img
-                  src="/imagens/pix-icon.webp"
-                  alt=""
-                  width={160}
-                  height={160}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </span>
+              <span className="gota logo" />
               <span className="descricao">
                 <b>Atraso e calote</b>
                 <small>
@@ -186,16 +177,7 @@ export function Perdas({ search }: PerdasProps) {
             </li>
 
             <li>
-              <span className="gota logo">
-                <img
-                  src="/imagens/9d7p241awbgvb7re-app-whatsapp.webp"
-                  alt=""
-                  width={160}
-                  height={160}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </span>
+              <span className="gota logo" />
               <span className="descricao">
                 <b>Cobrando no WhatsApp</b>
                 <small>Conferindo Pix e mandando lembrete</small>

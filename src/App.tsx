@@ -1,9 +1,5 @@
-/**
- * @license
- * SPDX-License-Identifier: Apache-2.0
- */
-
 import React, { useEffect, useState } from 'react';
+import { MotionConfig } from 'motion/react';
 import { Apps } from './components/Apps';
 import { Cartas } from './components/Cartas';
 import { Confianca } from './components/Confianca';
@@ -18,6 +14,7 @@ import { Pay } from './components/Pay';
 import { Perdas } from './components/Perdas';
 import { Planos } from './components/Planos';
 import { Whats } from './components/Whats';
+import { PRO, SHOW_CALCULATOR, SHOW_PRICES, SHOW_TESTIMONIALS } from './config';
 
 export default function App() {
   const [search, setSearch] = useState('');
@@ -26,24 +23,27 @@ export default function App() {
     setSearch(window.location.search);
   }, []);
 
+  // "/" é do aluno avulso; "/profissionais" é do Personal e da academia.
   return (
-    <div className="pagina">
-      <Header search={search} />
-      <main>
-        <Hero search={search} />
-        <Confianca />
-        <Apps />
-        <Cartas />
-        <Pay />
-        <Kanban />
-        <Whats />
-        <Perdas search={search} />
-        <Depoimentos search={search} />
-        <Planos search={search} />
-        <Faq />
-        <Final search={search} />
-      </main>
-      <Footer search={search} />
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div className="pagina">
+        <Header search={search} />
+        <main>
+          <Hero search={search} />
+          <Confianca />
+          <Apps />
+          <Cartas />
+          {PRO && <Pay />}
+          {PRO && <Kanban />}
+          {PRO && <Whats />}
+          {SHOW_CALCULATOR && <Perdas search={search} />}
+          {SHOW_TESTIMONIALS && <Depoimentos search={search} />}
+          {!PRO && SHOW_PRICES && <Planos search={search} />}
+          <Faq />
+          <Final search={search} />
+        </main>
+        <Footer search={search} />
+      </div>
+    </MotionConfig>
   );
 }

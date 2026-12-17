@@ -2,10 +2,10 @@ import React, { useEffect, useRef } from 'react';
 import { BrowserLockIcon, IconArrowRight, IconCheck } from './Icons';
 
 const KANBAN_BULLETS = [
-  'Etapas do seu jeito: anamnese, plano em criação, plano criado, ajustes e feedback',
-  'Ícones no card mostram o que já foi entregue: anamnese, fotos, dieta, treino e cardio',
-  'Chat e WhatsApp direto do card, sem procurar o contato',
-  'Um funil para cada produto ou mentoria que você vende',
+  'Cadastro esperando a sua aprovação',
+  'Mensalidade vencida ou perto de vencer',
+  'Aluno sem treinar há alguns dias',
+  'Um toque leva para a cobrança, a conversa ou o cadastro',
 ];
 
 export function Kanban() {
@@ -65,51 +65,42 @@ export function Kanban() {
                 </span>
                 <span className="endereco">
                   <BrowserLockIcon />
-                  app.youfit.cc/kanban
+                  youfit-indie.vercel.app
                 </span>
               </div>
-              <video
+              <img
                 className="filme"
-                data-src="/videos/xymhhfnjfly5j8mo-kanban3-desktop.mp4"
-                data-poster="/imagens/cari4yln7r9yre03-kanban3-desktop-poster.webp"
-                poster="/imagens/cari4yln7r9yre03-kanban3-desktop-poster.webp"
+                src="/imagens/app/atencao-desktop.svg"
                 width={1280}
                 height={788}
-                muted
-                loop
-                playsInline
-                preload="none"
-                aria-label="Quadro Kanban da YouFit com alunos sendo arrastados entre as etapas"
+                loading="lazy"
+                decoding="async"
+                alt="Lista ilustrativa Precisam de você, com quatro alunos fictícios"
               />
             </div>
           </div>
 
           <div className="celular">
             <div className="quadro">
-              <video
+              <img
                 className="filme"
-                data-src="/videos/kbeson7n9cor2h1n-kanban3-celular.mp4"
-                data-poster="/imagens/6my0d49rp8tzfm6x-kanban3-celular-poster.webp"
-                poster="/imagens/6my0d49rp8tzfm6x-kanban3-celular-poster.webp"
+                src="/imagens/app/atencao-celular.svg"
                 width={960}
                 height={491}
-                muted
-                loop
-                playsInline
-                preload="none"
-                aria-label="Cards de alunos sendo arrastados entre as etapas do Kanban"
+                loading="lazy"
+                decoding="async"
+                alt="Alunos fictícios que precisam de atenção"
               />
             </div>
           </div>
         </div>
 
         <div className="texto">
-          <span className="selo">Kanban de alunos</span>
-          <h2>Veja em que etapa cada aluno está</h2>
+          <span className="selo">Precisam de você</span>
+          <h2>Veja quem precisa de atenção</h2>
           <p>
-            Cada aluno vira um card no quadro, da anamnese à entrega do plano. Arraste de uma etapa
-            para a outra e saiba na hora quem está esperando por você, sem planilha e sem lista no
-            bloco de notas.
+            Em vez de conferir aluno por aluno, o painel junta em uma lista quem está esperando por
+            você.
           </p>
           <ul>
             {KANBAN_BULLETS.map((item) => (
@@ -121,8 +112,8 @@ export function Kanban() {
               </li>
             ))}
           </ul>
-          <a className="link" href="#planos">
-            Organize seus alunos num quadro só
+          <a className="link" href="#final">
+            Organize seus alunos num painel só
             <IconArrowRight />
           </a>
         </div>

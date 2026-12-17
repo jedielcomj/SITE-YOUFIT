@@ -1,49 +1,28 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { IconPlus } from './Icons';
+import { PRO } from '../config';
 
 interface FaqItem {
   pergunta: string;
   resposta: string;
 }
 
-const QUESTIONS: FaqItem[] = [
-  {
-    pergunta: 'A YouFit cobra taxa ou porcentagem sobre os meus alunos?',
-    resposta:
-      'Não. Você paga só a mensalidade do seu plano, a partir de R$ 67/mês, sem taxa por aluno e sem ficar com uma parte do que você fatura. A única taxa a mais é a do YouFit Pay, e ela só existe se você escolher receber dos alunos por ele: cada pagamento tem uma taxa de processamento, como em qualquer maquininha, e o restante cai no seu saldo. Se preferir receber por fora (Pix direto, transferência ou outra plataforma), é só registrar o pagamento no painel e a YouFit não fica com nada.',
-  },
-  {
-    pergunta: 'Como faço para trazer meus alunos para a YouFit?',
-    resposta:
-      'Você não precisa fazer nada. A nossa equipe faz a migração dos seus alunos para você, de forma rápida e sem dor de cabeça, e você já começa com tudo pronto na YouFit.',
-  },
-  {
-    pergunta: 'Dá para colocar minha equipe na mesma conta?',
-    resposta:
-      'Dá. No plano Elite você cadastra colaboradores e todo mundo trabalha na mesma operação, sem precisar dividir login. E você acompanha a produtividade de cada funcionário num painel próprio para isso.',
-  },
-  {
-    pergunta: 'O que é o YouFit?',
-    resposta:
-      'O YouFit é a plataforma de gestão de consultoria fitness focada em fazer você faturar mais todos os meses. Prescrição de treinos e dietas, acompanhamento de alunos, cobrança automática e controle financeiro, tudo em um lugar só.',
-  },
-  {
-    pergunta: 'O que é o app com marca própria?',
-    resposta:
-      'É um add-on disponível para qualquer plano que coloca o seu nome e a sua logo no app dos seus alunos, disponível na App Store e no Google Play. Se tiver interesse em ser parceiro, entre em contato com a gente.',
-  },
-  {
-    pergunta: 'É difícil de configurar?',
-    resposta:
-      'Não. O YouFit foi construído para ser simples: você consegue ter sua operação rodando em poucas horas. Se precisar de ajuda, nosso suporte está disponível por chat, e-mail e WhatsApp.',
-  },
-  {
-    pergunta: 'Meus dados e os dos meus clientes estão seguros?',
-    resposta:
-      'Sim. Todos os dados são armazenados com criptografia e seguindo os mais altos padrões de segurança do mercado. Sua informação é sua: ninguém além de você tem acesso a ela.',
-  },
-];
+const QUESTIONS: FaqItem[] = PRO
+  ? [
+      { pergunta: 'Quanto custa?', resposta: 'Fale com a gente e conte quantos alunos você atende.' },
+      { pergunta: 'Como começa?', resposta: 'Você fala com a gente, preparamos o seu app e os seus alunos treinam pelo celular.' },
+      { pergunta: 'Meu aluno precisa baixar na loja?', resposta: 'Não. Ele instala pelo navegador.' },
+      { pergunta: 'Posso usar na minha academia?', resposta: 'Sim: treino montado por IA ou pelo Personal responsável, com troca de exercício, semana de treinos e evolução no celular do aluno. Fale com a gente sobre a sua academia.' },
+      { pergunta: 'Serve para uma equipe com vários Personals?', resposta: 'Hoje o app trabalha com um Personal responsável.' },
+    ]
+  : [
+      { pergunta: 'Preciso baixar na loja?', resposta: 'Não. Você instala pelo navegador do celular.' },
+      { pergunta: 'Como começa?', resposta: 'Crie sua conta e responda o formulário, receba o seu treino, abra o app e treine.' },
+      { pergunta: 'O que acontece depois dos 14 dias?', resposta: 'Você escolhe um plano para continuar. Seu treino fica guardado até você assinar.' },
+      { pergunta: 'A IA substitui um profissional?', resposta: 'Não. Se sentir dor ou tiver uma condição de saúde, procure um médico ou um profissional de Educação Física.' },
+      { pergunta: 'Qual é a diferença do PRO?', resposta: 'O PRO inclui a foto da refeição com estimativa.' },
+    ];
 
 export function Faq() {
   const [openIndex, setOpenIndex] = useState<number>(-1);

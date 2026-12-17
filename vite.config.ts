@@ -2,10 +2,19 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
 import {defineConfig} from 'vite';
+import {SITE_URL} from './src/config';
 
 export default defineConfig(() => {
   return {
-    plugins: [react(), tailwindcss()],
+    appType: 'mpa' as const,
+    plugins: [
+      react(),
+      tailwindcss(),
+      {name: 'site-url', transformIndexHtml: (html: string) => html.replaceAll('%SITE_URL%', SITE_URL)},
+      // No Vercel, o "cleanUrls" já serve /profissionais; isto faz o mesmo no preview local.
+      {name: 'profissionais', configurePreviewServer(s: any) { s.middlewares.use((req: any, _res: any, next: any) => { req.url = req.url.replace(/^\/profissionais(?=$|\?)/, '/profissionais.html'); next(); }); }},
+    ],
+    build: {rolldownOptions: {input: ['index.html', 'profissionais.html']}},
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

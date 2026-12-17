@@ -4484,3 +4484,9 @@ footer.rodape .base span {
     width: 100%;
   }
 }
+
+/* Botão de contato enquanto não há link. */
+.sem-contato { opacity: .6; cursor: default; }
+
+/* O celular ilustrado some antes do título (a figura original era recortada, sem fundo). */
+.hero .fundo .atleta { -webkit-mask-image: linear-gradient(180deg, black 38%, transparent 64%); mask-image: linear-gradient(180deg, black 38%, transparent 64%); }

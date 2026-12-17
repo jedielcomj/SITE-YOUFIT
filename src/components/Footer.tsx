@@ -1,12 +1,8 @@
 import React from 'react';
+import { appendUtmParams, LOGIN_URL, TRIAL_CHECKOUT_URL } from '../utils/utm';
 import {
-  appendUtmParams,
-  INSTAGRAM_URL,
-  LOGIN_URL,
-  TIKTOK_URL,
-  TRIAL_CHECKOUT_URL,
-  WHATSAPP_URL,
-} from '../utils/utm';
+  CONTACT_URL, INSTAGRAM_URL, PRIVACY_URL, PRO, PRO_URL, SHOW_PRICES, STUDENT_URL, TERMS_URL, TIKTOK_URL,
+} from '../config';
 import { IconInstagram, IconTikTok } from './Icons';
 
 interface FooterProps {
@@ -28,54 +24,52 @@ export function Footer({ search }: FooterProps) {
             loading="lazy"
           />
           <p>
-            Treinos, dietas, gestão de alunos, cobrança automática e controle financeiro em um só
-            lugar.
+            {PRO ? 'YouFit para Personals e academias.' : 'Seu treino organizado, direto no celular.'}
           </p>
-          <div className="redes">
-            <a
-              href={INSTAGRAM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Instagram da YouFit"
-            >
-              <IconInstagram />
-            </a>
-            <a
-              href={TIKTOK_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="TikTok da YouFit"
-            >
-              <IconTikTok />
-            </a>
-          </div>
+          {(INSTAGRAM_URL || TIKTOK_URL) && (
+            <div className="redes">
+              {INSTAGRAM_URL && (
+                <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram da YouFit">
+                  <IconInstagram />
+                </a>
+              )}
+              {TIKTOK_URL && (
+                <a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer" aria-label="TikTok da YouFit">
+                  <IconTikTok />
+                </a>
+              )}
+            </div>
+          )}
         </div>
 
         <nav className="coluna" aria-label="Menu do rodapé">
           <span className="titulo">Menu</span>
           <a href="#recursos">Recursos</a>
-          <a href="#app">O app</a>
-          <a href="#planos">Planos</a>
+          <a href="#app">{PRO ? 'Academia' : 'O app'}</a>
+          {!PRO && SHOW_PRICES && <a href="#planos">Planos</a>}
           <a href="#faq">Dúvidas</a>
+          <a href={PRO ? STUDENT_URL : PRO_URL}>
+            {PRO ? 'Quer treinar? Veja o YouFit para alunos' : 'É profissional? Conheça o YouFit para Personals e academias'}
+          </a>
         </nav>
 
         <div className="coluna">
           <span className="titulo">Acesso</span>
-          <a href={LOGIN_URL}>Entrar na plataforma</a>
-          <a href={checkoutUrl}>Testar grátis por 10 dias</a>
+          <a href={LOGIN_URL}>Entrar</a>
+          {!PRO && <a href={checkoutUrl}>Testar 14 dias grátis</a>}
+          <a href={TERMS_URL}>Termos de uso</a>
+          <a href={PRIVACY_URL}>Privacidade</a>
         </div>
 
         <div className="coluna">
           <span className="titulo">Fale conosco</span>
-          <a href="mailto:contato@youfit.cc">contato@youfit.cc</a>
-          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
-            WhatsApp: +55 12 98176-1453
-          </a>
-          <div className="empresa">
-            <span>YOUFIT NUTRIÇÃO E EDUCAÇÃO FÍSICA LTDA</span>
-            <span>CNPJ: 39.695.851/0001-31</span>
-            <span>São José dos Campos, São Paulo</span>
-          </div>
+          {CONTACT_URL ? (
+            <a href={CONTACT_URL} target="_blank" rel="noopener noreferrer">
+              Falar com a gente
+            </a>
+          ) : (
+            <span>Canal de contato em breve.</span>
+          )}
         </div>
       </div>
 
