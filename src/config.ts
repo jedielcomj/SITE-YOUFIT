@@ -16,6 +16,10 @@ export const CONTACT_URL: string = '';
 export const INSTAGRAM_URL: string = '';
 export const TIKTOK_URL: string = '';
 
+// Foto do atleta no topo (recorte sem fundo, 622x1200, sem marca de terceiros). Vazio = tela do app
+// com moldura. Só preencher se o proprietário confirmar que a imagem é dele.
+export const ATHLETE_SRC: string = '';
+
 // Blocos desligados até existir o que mostrar.
 export const SHOW_PRICES: boolean = false; // planos e comparação: só com pagamento funcionando e fontes abaixo
 export const PRICE_SOURCES: { nome: string; url: string }[] = [];

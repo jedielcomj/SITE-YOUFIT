@@ -1,9 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { appendUtmParams, TRIAL_CHECKOUT_URL } from '../utils/utm';
-
-interface PerdasProps {
-  search: string;
-}
+import { Contato } from './Contato';
 
 const SYMPTOMS = [
   'Você não sabe dizer agora quanto vai entrar este mês',
@@ -31,7 +27,7 @@ const currencyFormatter = new Intl.NumberFormat('pt-BR', {
 
 const formatBRL = (val: number) => currencyFormatter.format(val);
 
-export function Perdas({ search }: PerdasProps) {
+export function Perdas() {
   const [alunos, setAlunos] = useState(40);
   const [valor, setValor] = useState(250);
   const [checked, setChecked] = useState<boolean[]>(() => SYMPTOMS.map(() => false));
@@ -69,7 +65,6 @@ export function Perdas({ search }: PerdasProps) {
   }, [mensal]);
 
   const checkedCount = checked.filter(Boolean).length;
-  const checkoutUrl = appendUtmParams(TRIAL_CHECKOUT_URL, search);
 
   const toggleSymptom = (idx: number) => {
     setChecked((prev) => prev.map((v, i) => (i === idx ? !v : v)));
@@ -200,8 +195,8 @@ export function Perdas({ search }: PerdasProps) {
           <p className="premissa">
             Estimativa: 1 em cada 10 alunos atrasa ou some sem pagar e 1 em cada 20 não renova
             porque ninguém cobrou. No WhatsApp são uns 15 min por aluno entre lembrete, conferir
-            Pix, cobrar atrasado e renovar, mais 1h para fechar o mês. Com a YouFit a cobrança é
-            recorrente e o lembrete sai sozinho.
+            Pix, cobrar atrasado e renovar, mais 1h para fechar o mês. No YouFit, o painel
+            mostra quem está vencido ou perto de vencer.
           </p>
         </div>
 
@@ -259,10 +254,7 @@ export function Perdas({ search }: PerdasProps) {
             </div>
           </div>
 
-          <a className={`botao${checkedCount >= 3 ? ' urgente' : ''}`} href={checkoutUrl}>
-            Quero parar de perder dinheiro
-          </a>
-          <span className="nota">10 dias grátis, cancele quando quiser.</span>
+          <Contato classe={`botao${checkedCount >= 3 ? ' urgente' : ''}`} />
         </div>
       </div>
     </section>

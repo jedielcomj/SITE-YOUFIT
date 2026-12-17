@@ -4488,5 +4488,45 @@ footer.rodape .base span {
 /* Botão de contato enquanto não há link. */
 .sem-contato { opacity: .6; cursor: default; }
 
-/* O celular ilustrado some antes do título (a figura original era recortada, sem fundo). */
-.hero .fundo .atleta { -webkit-mask-image: linear-gradient(180deg, black 38%, transparent 64%); mask-image: linear-gradient(180deg, black 38%, transparent 64%); }
+/* Topo sem a foto do atleta: moldura de celular (igual às cartas) ou janela do painel. */
+.hero .fundo .moldura, .hero .fundo .janela {
+  position: relative;
+  margin: 84px auto 0;
+  -webkit-mask-image: linear-gradient(180deg, black 34%, transparent 62%);
+  mask-image: linear-gradient(180deg, black 34%, transparent 62%);
+}
+.hero .fundo .moldura {
+  width: fit-content;
+  height: 66dvh;
+  padding: 7px;
+  background: linear-gradient(145deg, #3a3a40, #0d0d10 45%, #26262b);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 34px;
+}
+.hero .fundo .moldura img { display: block; width: auto; height: 100%; border-radius: 28px; }
+.hero .fundo .moldura .camara {
+  position: absolute; top: 2.6%; left: 50%; width: 29%; aspect-ratio: 3.5 / 1;
+  transform: translate(-50%); background: var(--cor-preto); border-radius: 99px;
+}
+.hero .fundo .janela {
+  width: min(600px, 88vw);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+}
+.hero .fundo .janela img { display: block; width: 100%; height: auto; }
+.hero .fundo .janela .barrinha { display: flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px; background: #ecedf1; }
+.hero .fundo .janela .barrinha i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; }
+.hero .fundo .janela .barrinha i:nth-child(2) { background: #febc2e; }
+.hero .fundo .janela .barrinha i:nth-child(3) { background: #28c840; }
+.hero .fundo .janela .barrinha span { margin: 0 auto; padding: 2px 24px; font-size: 11px; color: #5b5e69; background: #fff; border-radius: 6px; }
+@media screen and (max-width: 1000px) {
+  .hero .fundo .moldura { height: 470px; margin-top: 62px; }
+  .hero .fundo .janela { margin-top: 92px; }
+}
+
+/* Fumaça: mostra só a parte do vídeo sem o desenho de raio (os 43% da esquerda, ampliados). */
+.hero .cena .fumaca { object-position: left center; transform: scale(2.35); transform-origin: left 100%; }
+@media screen and (max-width: 1000px) {
+  .hero .cena .fumaca { transform-origin: left 62%; }
+}

@@ -32,11 +32,12 @@ export default function App() {
           <Hero search={search} />
           <Confianca />
           <Apps />
-          <Cartas />
+          {!PRO && <Cartas />}
           {PRO && <Pay />}
           {PRO && <Kanban />}
           {PRO && <Whats />}
-          {SHOW_CALCULATOR && <Perdas search={search} />}
+          {PRO && <Cartas />}
+          {PRO && SHOW_CALCULATOR && <Perdas />}
           {SHOW_TESTIMONIALS && <Depoimentos search={search} />}
           {!PRO && SHOW_PRICES && <Planos search={search} />}
           <Faq />

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { appendUtmParams, TRIAL_CHECKOUT_URL } from '../utils/utm';
-import { PRO, SHOW_PRICES, SHOW_SMOKE } from '../config';
+import { ATHLETE_SRC, PRO, SHOW_PRICES, SHOW_SMOKE } from '../config';
 import { Contato } from './Contato';
 
 interface HeroProps {
@@ -155,14 +155,24 @@ export function Hero({ search }: HeroProps) {
             YouFit
           </text>
         </svg>
-        <img
-          className="atleta"
-          src={PRO ? '/imagens/app/painel-celular.svg' : '/imagens/app/hoje.svg'}
-          alt=""
-          width={560}
-          height={1235}
-          fetchPriority="high"
-        />
+        {ATHLETE_SRC ? (
+          <img className="atleta" src={ATHLETE_SRC} alt="" width={622} height={1200} fetchPriority="high" />
+        ) : PRO ? (
+          <div className="janela">
+            <div className="barrinha">
+              <i />
+              <i />
+              <i />
+              <span>youfit-indie.vercel.app</span>
+            </div>
+            <img src="/imagens/app/painel-desktop.svg" alt="" width={1600} height={1000} fetchPriority="high" />
+          </div>
+        ) : (
+          <div className="moldura">
+            <span className="camara" />
+            <img src="/imagens/app/hoje.svg" alt="" width={560} height={1235} fetchPriority="high" />
+          </div>
+        )}
       </div>
 
       <div className="topo">
@@ -179,6 +189,7 @@ export function Hero({ search }: HeroProps) {
                 Ver recursos
               </a>
             </div>
+            {!ATHLETE_SRC && <span className="nota">Imagem ilustrativa com dados fictícios.</span>}
           </>
         ) : (
           <>
@@ -189,7 +200,6 @@ export function Hero({ search }: HeroProps) {
               Responda o formulário, receba seu treino montado por IA e siga com vídeo, descanso e
               registro de carga. Teste 14 dias grátis.
             </p>
-            <p className="reforco">Seu cadastro pode passar por aprovação antes do primeiro acesso.</p>
             <div className="acoes">
               <a className="botao" href={checkoutUrl}>
                 Testar 14 dias grátis
@@ -200,6 +210,8 @@ export function Hero({ search }: HeroProps) {
               </a>
             </div>
             <span className="nota computador">Instala pelo navegador, sem loja.</span>
+            <span className="nota">Seu cadastro pode passar por aprovação antes do primeiro acesso.</span>
+            {!ATHLETE_SRC && <span className="nota">Imagem ilustrativa com dados fictícios.</span>}
           </>
         )}
       </div>
