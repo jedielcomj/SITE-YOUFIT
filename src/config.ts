@@ -12,19 +12,21 @@ export const SITE_URL = 'https://youfit-site.vercel.app';
 
 // Contato: link completo do WhatsApp ("https://wa.me/55...") ou do Instagram. Vazio = "em breve".
 // Só preencher com dado informado pelo proprietário.
-export const CONTACT_URL: string = '';
+// M135: o número vem da variável de ambiente VITE_WHATSAPP_NUMBER (só dígitos, com 55 e DDD), nunca do código.
+const WHATSAPP_NUMBER = String((import.meta as any).env?.VITE_WHATSAPP_NUMBER ?? '').replace(/\D/g, '');
+export const CONTACT_URL: string = WHATSAPP_NUMBER.length >= 10 ? `https://wa.me/${WHATSAPP_NUMBER}` : '';
 export const INSTAGRAM_URL: string = '';
 export const TIKTOK_URL: string = '';
 
-// Foto do atleta no topo (recorte sem fundo, 622x1200, sem marca de terceiros). Vazio = tela do app
-// com moldura. Só preencher se o proprietário confirmar que a imagem é dele.
-export const ATHLETE_SRC: string = '';
+// Foto do atleta no topo (recorte sem fundo, 622x1200). M136: do proprietário. Vazio = tela do app com moldura.
+export const ATHLETE_SRC: string = '/imagens/youfit-atleta.webp';
+export const ATHLETE_SRCSET: string = '/imagens/youfit-atleta-320.webp 320w, /imagens/youfit-atleta-460.webp 460w, /imagens/youfit-atleta.webp 622w';
 
 // Blocos desligados até existir o que mostrar.
 export const SHOW_PRICES: boolean = false; // planos e comparação: só com pagamento funcionando e fontes abaixo
 export const PRICE_SOURCES: { nome: string; url: string }[] = [];
-export const SHOW_SLIDER: boolean = false; // antes/depois: só com as fotos de evolução
-export const SHOW_TESTIMONIALS: boolean = false; // só com depoimentos reais e autorizados
+export const SHOW_SLIDER: boolean = true; // antes/depois (Julia, do proprietário, M136)
+export const SHOW_TESTIMONIALS: boolean = false; // M136: as fotos voltaram, mas nome e texto ainda não são do YouFit: ver docs/depoimentos-originais.md
 export const SHOW_CALCULATOR: boolean = false; // "quanto você perde": sem recurso equivalente
 // O vídeo de fumaça tem um raio desenhado, igual ao símbolo antigo. Ver com o proprietário.
 export const SHOW_SMOKE: boolean = true;

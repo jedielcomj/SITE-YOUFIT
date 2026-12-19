@@ -56,10 +56,12 @@ const TODAS: (Omit<CardItem, 'num' | 'inversa'> & { soAluno?: boolean })[] = [
     texto: 'Aparelho ocupado? Troque o exercício por outro parecido no próprio treino.',
   },
   {
-    tipo: 'tela',
+    tipo: 'filmado',
     titulo: 'Vídeos de execução',
-    imagem: '/imagens/app/video.svg',
-    alt: 'Quadro de vídeo ilustrativo de um supino reto',
+    imagem: '/imagens/z40dy68o70dzazom-claro-video-supino-3.webp',
+    video: '/videos/7uyck1b36uynvtrk-supino-inclinado.mp4',
+    poster: '/imagens/4hoouve4903mk5wr-supino-poster.webp',
+    alt: 'Tela de um exercício com o vídeo de execução do supino inclinado',
     texto: 'Veja o movimento antes de começar a série.',
   },
   {
@@ -72,8 +74,8 @@ const TODAS: (Omit<CardItem, 'num' | 'inversa'> & { soAluno?: boolean })[] = [
         {
           tipo: 'slider' as const,
           titulo: 'Comparativo de fotos',
-          antes: '/imagens/app/antes.webp',
-          depois: '/imagens/app/depois.webp',
+          antes: '/imagens/zlotbbzaupte4xp8-claro-fotos-antes-julia.webp',
+          depois: '/imagens/6w3lllsgoxl5wtgw-claro-fotos-depois-julia.webp',
           alt: 'Slider comparando a foto de antes e a de depois',
           texto: 'Fotos lado a lado, com a data de cada uma.',
         },

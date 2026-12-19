@@ -508,6 +508,29 @@
   user-select: none;
 }
 
+.hero .fundo .atleta-caixa {
+  display: block;
+  position: relative;
+  width: fit-content;
+  margin: 84px auto 0;
+}
+
+.hero .fundo .atleta-caixa .atleta {
+  margin: 0;
+}
+
+.hero .fundo .atleta-caixa .tapa {
+  position: absolute;
+  left: 49.2%;
+  top: 37.3%;
+  width: 14.8%;
+  height: 1.9%;
+  border-radius: 3px;
+  background: #0d0d0d;
+  filter: blur(1.5px);
+  pointer-events: none;
+}
+
 .hero .fundo .atleta {
   display: block;
   position: relative;
@@ -594,6 +617,10 @@
 
   .hero .fundo .atleta {
     height: 470px;
+    margin: 62px auto 0;
+  }
+
+  .hero .fundo .atleta-caixa {
     margin: 62px auto 0;
   }
 

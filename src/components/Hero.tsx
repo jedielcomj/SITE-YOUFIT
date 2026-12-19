@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { appendUtmParams, TRIAL_CHECKOUT_URL } from '../utils/utm';
-import { ATHLETE_SRC, PRO, SHOW_PRICES, SHOW_SMOKE } from '../config';
+import { ATHLETE_SRC, ATHLETE_SRCSET, PRO, SHOW_PRICES, SHOW_SMOKE } from '../config';
 import { Contato } from './Contato';
 
 interface HeroProps {
@@ -156,7 +156,11 @@ export function Hero({ search }: HeroProps) {
           </text>
         </svg>
         {ATHLETE_SRC ? (
-          <img className="atleta" src={ATHLETE_SRC} alt="" width={622} height={1200} fetchPriority="high" />
+          <span className="atleta-caixa">
+            <img className="atleta" src={ATHLETE_SRC} srcSet={ATHLETE_SRCSET} sizes="(max-width: 1000px) 244px, 35vh" alt="" width={622} height={1200} fetchPriority="high" />
+            {/* cobre a frase minúscula e sem sentido que veio com o logo bordado no moletom */}
+            <i className="tapa" aria-hidden="true" />
+          </span>
         ) : PRO ? (
           <div className="janela">
             <div className="barrinha">
