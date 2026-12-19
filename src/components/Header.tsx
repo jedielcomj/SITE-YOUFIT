@@ -40,6 +40,9 @@ export function Header({ search }: HeaderProps) {
           )}
         </div>
       </div>
+      <a className="troca" href={PRO ? STUDENT_URL : PRO_URL}>
+        {PRO ? 'Sou aluno' : 'Sou profissional'}
+      </a>
     </header>
   );
 }

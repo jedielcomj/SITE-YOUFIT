@@ -283,6 +283,36 @@
   pointer-events: none;
 }
 
+.menu {
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.menu .troca {
+  align-self: center;
+  width: 100%;
+  max-width: 880px;
+  padding: 0 22px;
+  font-family: var(--bold);
+  font-size: var(--f1);
+  color: var(--cor-suave);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
+  pointer-events: auto;
+}
+
+.menu .troca:hover {
+  color: var(--cor-texto);
+}
+
+.menu .troca:focus-visible {
+  outline: 2px solid var(--cor-branco);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
 .menu .barra {
   display: flex;
   width: 100%;
@@ -591,6 +621,56 @@
   align-items: center;
   justify-content: center;
   gap: 14px;
+}
+
+.hero.porta {
+  justify-content: center;
+  padding-top: 40px;
+}
+
+.hero.porta .topo {
+  gap: 22px;
+}
+
+.hero.porta .topo .logo {
+  width: auto;
+  height: 64px;
+  margin: 0 0 8px;
+}
+
+.hero.porta .topo .escolhas {
+  display: flex;
+  width: 100%;
+  margin: 10px 0 0;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: center;
+  gap: 16px;
+}
+
+.hero.porta .botao.grande {
+  min-width: 260px;
+  min-height: 72px;
+  padding: 18px 32px;
+  font-size: var(--f3);
+  white-space: normal;
+  cursor: pointer;
+}
+
+.hero.porta .botao.vidro {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+@media (max-width: 600px) {
+  .hero.porta .topo .escolhas {
+    flex-direction: column;
+  }
+
+  .hero.porta .botao.grande {
+    width: 100%;
+    min-width: 0;
+  }
 }
 
 .hero .topo .nota {
@@ -3970,6 +4050,7 @@
   max-width: 1120px;
   margin: 16px 0 0;
   align-items: stretch;
+  justify-content: center;
   gap: 20px;
 }
 

@@ -12,7 +12,7 @@ export default defineConfig(() => {
       tailwindcss(),
       {name: 'site-url', transformIndexHtml: (html: string) => html.replaceAll('%SITE_URL%', SITE_URL)},
       // No Vercel, o "cleanUrls" já serve /profissionais; isto faz o mesmo no preview local.
-      {name: 'profissionais', configurePreviewServer(s: any) { s.middlewares.use((req: any, _res: any, next: any) => { req.url = req.url.replace(/^\/profissionais(?=$|\?)/, '/profissionais.html'); next(); }); }},
+      {name: 'profissionais', configurePreviewServer(s: any) { s.middlewares.use((req: any, _res: any, next: any) => { req.url = req.url.replace(/^\/profissionais(?=$|\?)/, '/profissionais.html').replace(/^\/aluno(?=$|\?)/, '/index.html'); next(); }); }},
     ],
     build: {rolldownOptions: {input: ['index.html', 'profissionais.html']}},
     resolve: {

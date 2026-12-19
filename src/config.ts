@@ -5,7 +5,7 @@ export const PRO = typeof location !== 'undefined' && location.pathname.startsWi
 export const APP_URL = 'https://youfit-indie.vercel.app/';
 export const TERMS_URL = `${APP_URL}termos.html`;
 export const PRIVACY_URL = `${APP_URL}privacidade.html`;
-export const STUDENT_URL = '/';
+export const STUDENT_URL = '/aluno';
 export const PRO_URL = '/profissionais';
 // Endereço no ar, usado em og:url e og:image (o vite.config.ts coloca nas páginas).
 export const SITE_URL = 'https://youfit-site.vercel.app';
@@ -23,10 +23,10 @@ export const ATHLETE_SRC: string = '/imagens/youfit-atleta.webp';
 export const ATHLETE_SRCSET: string = '/imagens/youfit-atleta-320.webp 320w, /imagens/youfit-atleta-460.webp 460w, /imagens/youfit-atleta.webp 622w';
 
 // Blocos desligados até existir o que mostrar.
-export const SHOW_PRICES: boolean = false; // planos e comparação: só com pagamento funcionando e fontes abaixo
+export const SHOW_PRICES: boolean = true; // planos do aluno (preços do servidor, B241). A comparação com Personal/nutricionista só aparece com PRICE_SOURCES preenchido
 export const PRICE_SOURCES: { nome: string; url: string }[] = [];
 export const SHOW_SLIDER: boolean = true; // antes/depois (Julia, do proprietário, M136)
 export const SHOW_TESTIMONIALS: boolean = false; // M136: as fotos voltaram, mas nome e texto ainda não são do YouFit: ver docs/depoimentos-originais.md
-export const SHOW_CALCULATOR: boolean = false; // "quanto você perde": sem recurso equivalente
+export const SHOW_CALCULATOR: boolean = true; // "quanto você perde" (página do profissional)
 // O vídeo de fumaça tem um raio desenhado, igual ao símbolo antigo. Ver com o proprietário.
 export const SHOW_SMOKE: boolean = true;
