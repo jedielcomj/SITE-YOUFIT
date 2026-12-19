@@ -27,6 +27,9 @@ export const SHOW_PRICES: boolean = true; // planos do aluno (preços do servido
 export const PRICE_SOURCES: { nome: string; url: string }[] = [];
 export const SHOW_SLIDER: boolean = true; // antes/depois (Julia, do proprietário, M136)
 export const SHOW_TESTIMONIALS: boolean = false; // M136: as fotos voltaram, mas nome e texto ainda não são do YouFit: ver docs/depoimentos-originais.md
+// Página do profissional: seção de depoimentos do modelo original. Fotos do proprietário; nomes e textos vieram de outra marca
+// (ver docs/promessas-a-conferir.md). LIGADA por ora, como no original; desligar aqui, sem apagar nada.
+export const SHOW_TESTIMONIALS_PRO: boolean = true;
 export const SHOW_CALCULATOR: boolean = true; // "quanto você perde" (página do profissional)
 // O vídeo de fumaça tem um raio desenhado, igual ao símbolo antigo. Ver com o proprietário.
 export const SHOW_SMOKE: boolean = true;

@@ -18,6 +18,7 @@ import { Pay } from './components/Pay';
 import { Perdas } from './components/Perdas';
 import { Planos } from './components/Planos';
 import { Whats } from './components/Whats';
+import { SHOW_TESTIMONIALS_PRO } from '../config';
 
 export default function App() {
   const [search, setSearch] = useState('');
@@ -38,7 +39,7 @@ export default function App() {
         <Kanban />
         <Whats />
         <Perdas search={search} />
-        <Depoimentos search={search} />
+        {SHOW_TESTIMONIALS_PRO && <Depoimentos search={search} />}
         <Planos search={search} />
         <Faq />
         <Final />
