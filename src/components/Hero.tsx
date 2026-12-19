@@ -138,11 +138,11 @@ export function Hero({ search }: HeroProps) {
             </h1>
             <p>
               Responda o formulário, receba seu treino montado por IA e siga com vídeo, descanso e
-              registro de carga. Teste 14 dias grátis.
+              registro de carga. Teste 7 dias grátis.
             </p>
             <div className="acoes">
               <a className="botao" href={checkoutUrl}>
-                Testar 14 dias grátis
+                Testar 7 dias grátis
               </a>
               <span className="nota celular">Instala pelo navegador, sem loja.</span>
               <a className="botao vidro" href={SHOW_PRICES ? '#planos' : '#app'}>

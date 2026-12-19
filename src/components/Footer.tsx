@@ -56,7 +56,7 @@ export function Footer({ search }: FooterProps) {
         <div className="coluna">
           <span className="titulo">Acesso</span>
           <a href={LOGIN_URL}>Entrar</a>
-          {!PRO && <a href={checkoutUrl}>Testar 14 dias grátis</a>}
+          {!PRO && <a href={checkoutUrl}>Testar 7 dias grátis</a>}
           <a href={TERMS_URL}>Termos de uso</a>
           <a href={PRIVACY_URL}>Privacidade</a>
         </div>

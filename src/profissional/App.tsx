@@ -41,9 +41,9 @@ export default function App() {
         <Depoimentos search={search} />
         <Planos search={search} />
         <Faq />
-        <Final search={search} />
+        <Final />
       </main>
-      <Footer search={search} />
+      <Footer />
     </div>
   );
 }

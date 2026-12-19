@@ -1,21 +1,10 @@
 import React from 'react';
-import {
-  appendUtmParams,
-  INSTAGRAM_URL,
-  LOGIN_URL,
-  TIKTOK_URL,
-  TRIAL_CHECKOUT_URL,
-  WHATSAPP_URL,
-} from '../utils/utm';
+import { INSTAGRAM_URL, PRIVACY_URL, STUDENT_URL, TERMS_URL, TIKTOK_URL } from '../../config';
+import { LOGIN_URL, WHATSAPP_URL } from '../utils/utm';
 import { IconInstagram, IconTikTok } from './Icons';
 
-interface FooterProps {
-  search: string;
-}
-
-export function Footer({ search }: FooterProps) {
-  const checkoutUrl = appendUtmParams(TRIAL_CHECKOUT_URL, search);
-
+// Rodapé do site atual, versão do profissional (decisão do proprietário, 19/12/2026).
+export function Footer() {
   return (
     <footer className="rodape">
       <div className="conteudo">
@@ -27,10 +16,7 @@ export function Footer({ search }: FooterProps) {
             height={52}
             loading="lazy"
           />
-          <p>
-            Treinos, dietas, gestão de alunos, cobrança automática e controle financeiro em um só
-            lugar.
-          </p>
+          <p>YouFit para Personals e academias.</p>
           {(INSTAGRAM_URL || TIKTOK_URL) && (
             <div className="redes">
               {INSTAGRAM_URL && (
@@ -50,25 +36,27 @@ export function Footer({ search }: FooterProps) {
         <nav className="coluna" aria-label="Menu do rodapé">
           <span className="titulo">Menu</span>
           <a href="#recursos">Recursos</a>
-          <a href="#app">O app</a>
+          <a href="#app">Academia</a>
           <a href="#planos">Planos</a>
           <a href="#faq">Dúvidas</a>
+          <a href={STUDENT_URL}>Quer treinar? Veja o YouFit para alunos</a>
         </nav>
 
         <div className="coluna">
           <span className="titulo">Acesso</span>
-          <a href={LOGIN_URL}>Entrar na plataforma</a>
-          <a href={checkoutUrl}>Testar grátis por 10 dias</a>
+          <a href={LOGIN_URL}>Entrar</a>
+          <a href={TERMS_URL}>Termos de uso</a>
+          <a href={PRIVACY_URL}>Privacidade</a>
         </div>
 
         <div className="coluna">
           <span className="titulo">Fale conosco</span>
           {WHATSAPP_URL ? (
             <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
-              WhatsApp
+              Falar com a gente
             </a>
           ) : (
-            <span>WhatsApp em breve</span>
+            <span>Canal de contato em breve.</span>
           )}
         </div>
       </div>

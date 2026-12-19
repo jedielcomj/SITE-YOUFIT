@@ -5,7 +5,7 @@ Lista SEM mudar nada na página (pedido de 19/12/2026). Base do "app hoje": CLAU
 ## Sem equivalente no app (provável: tirar ou reescrever)
 | Onde | Frase |
 |---|---|
-| Topo, Confiança, Final, Planos | "10 dias grátis" (o teste do app é de 14 dias; não há teste de 10 dias) |
+| Topo, Confiança, Perdas, Depoimentos | "7 dias grátis" / "7 Dias de Teste Grátis" (decisão do Jeh, 19/12: teste de 7 dias; confirmar que o app já dá 7 dias, hoje o servidor dá a semana PRO) |
 | Topo, Apps | "Cobrança automática" |
 | Confiança | "Pix & Cartão Automáticos: Cobrança recorrente sem taxa oculta" |
 | Confiança | "Pagamento Seguro: Checkout criptografado com SSL 256-bit" (não há checkout próprio de cartão; confirmar) |
@@ -34,4 +34,4 @@ Lista SEM mudar nada na página (pedido de 19/12/2026). Base do "app hoje": CLAU
 | Confiança | "Conformidade LGPD e backup em nuvem" (confirmar com o jurídico e o BACKEND) |
 
 ## Trocas já feitas (não são promessas)
-Marca e links MetaFit saíram; checkout/login apontam para o app YouFit; CNPJ, e-mail e telefone antigos saíram; o WhatsApp vem de VITE_WHATSAPP_NUMBER (vazio = "em breve"); planos só Básico e PRO com valor "a definir" em `src/profissional/precos.ts`; o Elite saiu (a ordem do Jeh era dois planos).
+Marca e links MetaFit saíram; checkout/login apontam para o app YouFit; CNPJ, e-mail e telefone antigos saíram; o WhatsApp vem de VITE_WHATSAPP_NUMBER (vazio = "em breve"); planos só Básico e PRO, SEM preço, com "Falar com a gente"; o Elite saiu (a ordem do Jeh era dois planos).

@@ -78,7 +78,7 @@ export function Depoimentos({ search }: DepoimentosProps) {
           Mais alunos e mais tempo livre, sem viver no WhatsApp cobrando. Veja quem já fez a troca.
         </p>
         <a className="botao" href={checkoutUrl}>
-          Testar grátis por 10 dias
+          Testar grátis por 7 dias
         </a>
       </div>
 

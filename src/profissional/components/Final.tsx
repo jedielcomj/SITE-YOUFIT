@@ -1,17 +1,11 @@
 import React from 'react';
-import { appendUtmParams, TRIAL_CHECKOUT_URL } from '../utils/utm';
-import { ZapLink } from './ZapLink';
 import { IconCheck, YouFitMark } from './Icons';
+import { ZapLink } from './ZapLink';
 
-interface FinalProps {
-  search: string;
-}
+// Final da página do profissional: o do site atual (decisão do proprietário, 19/12/2026), no lugar do final do modelo antigo.
+const GUARANTEES = ['Alunos num painel só', 'Sem loja para o aluno', 'Contato direto com a gente'];
 
-const GUARANTEES = ['10 dias grátis', 'Sem fidelidade', 'Cancele pelo painel'];
-
-export function Final({ search }: FinalProps) {
-  const checkoutUrl = appendUtmParams(TRIAL_CHECKOUT_URL, search);
-
+export function Final() {
   return (
     <section className="final" id="final">
       <div className="caixa">
@@ -21,17 +15,12 @@ export function Final({ search }: FinalProps) {
         </span>
         <span className="selo">Bora?</span>
         <h2>
-          Coloque sua consultoria no <span className="realce">automático</span>
+          Deixe seus alunos <span className="realce">num painel só</span>
         </h2>
-        <p>
-          Teste por 10 dias com todas as ferramentas desbloqueadas. Sem fidelidade e sem multa:
-          você cancela quando quiser, direto pelo painel.
-        </p>
+        <p>Conte quantos alunos você atende. Se for uma academia, fale sobre ela com a gente.</p>
         <div className="acoes">
-          <a className="botao" href={checkoutUrl}>
-            Testar grátis por 10 dias
-          </a>
-          <ZapLink texto="Falar com a gente" />
+          <ZapLink classe="botao" />
+          <ZapLink texto="Falar sobre a minha academia" />
         </div>
         <ul className="garantias">
           {GUARANTEES.map((g) => (

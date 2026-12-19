@@ -10,7 +10,7 @@ interface FinalProps {
 
 const GUARANTEES = PRO
   ? ['Alunos num painel só', 'Sem loja para o aluno', 'Contato direto com a gente']
-  : ['14 dias grátis', 'Sem loja de aplicativos', 'Treino guardado'];
+  : ['7 dias grátis', 'Sem loja de aplicativos', 'Treino guardado'];
 
 export function Final({ search }: FinalProps) {
   const checkoutUrl = appendUtmParams(TRIAL_CHECKOUT_URL, search);
@@ -30,7 +30,7 @@ export function Final({ search }: FinalProps) {
         <p>
           {PRO
             ? 'Conte quantos alunos você atende. Se for uma academia, fale sobre ela com a gente.'
-            : 'Teste 14 dias grátis. Seu cadastro pode passar por aprovação antes do primeiro acesso.'}
+            : 'Teste 7 dias grátis. Seu cadastro pode passar por aprovação antes do primeiro acesso.'}
         </p>
         <div className="acoes">
           {PRO ? (
@@ -41,7 +41,7 @@ export function Final({ search }: FinalProps) {
           ) : (
             <>
               <a className="botao" href={checkoutUrl}>
-                Testar 14 dias grátis
+                Testar 7 dias grátis
               </a>
               <a className="botao vidro" href={PRO_URL}>
                 Sou Personal ou academia

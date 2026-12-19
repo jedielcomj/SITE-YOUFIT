@@ -71,7 +71,7 @@ export function Planos({ search }: PlanosProps) {
         <h2>
           Escolha o plano perfeito <span className="realce">para você</span>
         </h2>
-        <p>Teste 14 dias grátis antes de escolher.</p>
+        <p>Teste 7 dias grátis antes de escolher.</p>
       </div>
 
       {PERIODOS.length > 1 && (
@@ -111,7 +111,7 @@ export function Planos({ search }: PlanosProps) {
               </div>
 
               <a className={`botao${plan.destaque ? '' : ' vidro'}`} href={checkoutHref}>
-                Testar 14 dias grátis
+                Testar 7 dias grátis
               </a>
 
               <span className="titulo">{plan.titulo}</span>

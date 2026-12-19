@@ -19,7 +19,7 @@ const QUESTIONS: FaqItem[] = PRO
   : [
       { pergunta: 'Preciso baixar na loja?', resposta: 'Não. Você instala pelo navegador do celular.' },
       { pergunta: 'Como começa?', resposta: 'Crie sua conta e responda o formulário, receba o seu treino, abra o app e treine.' },
-      { pergunta: 'O que acontece depois dos 14 dias?', resposta: 'Você escolhe um plano para continuar. Seu treino fica guardado até você assinar.' },
+      { pergunta: 'O que acontece depois dos 7 dias?', resposta: 'Você escolhe um plano para continuar. Seu treino fica guardado até você assinar.' },
       { pergunta: 'A IA substitui um profissional?', resposta: 'Não. Se sentir dor ou tiver uma condição de saúde, procure um médico ou um profissional de Educação Física.' },
       { pergunta: 'Qual é a diferença do PRO?', resposta: 'O PRO inclui a foto da refeição com estimativa.' },
     ];

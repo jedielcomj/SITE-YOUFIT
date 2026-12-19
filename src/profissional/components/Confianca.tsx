@@ -25,7 +25,7 @@ const TRUST_BADGES: TrustBadge[] = [
     Icon: CreditCard,
   },
   {
-    titulo: '10 Dias de Teste Grátis',
+    titulo: '7 Dias de Teste Grátis',
     detalhe: 'Sem fidelidade e cancele quando quiser',
     Icon: Award,
   },

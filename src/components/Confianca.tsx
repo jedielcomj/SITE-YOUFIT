@@ -17,7 +17,7 @@ const TRUST_BADGES: TrustBadge[] = PRO
       { titulo: 'Privacidade', detalhe: 'Termos e política publicados', Icon: Lock },
     ]
   : [
-      { titulo: '14 dias grátis', detalhe: 'Para testar antes de assinar', Icon: Award },
+      { titulo: '7 dias grátis', detalhe: 'Para testar antes de assinar', Icon: Award },
       { titulo: 'Vídeos de execução', detalhe: 'Veja o movimento antes da série', Icon: PlayCircle },
       { titulo: 'Sem loja', detalhe: 'Instala pelo navegador do celular', Icon: Smartphone },
       { titulo: 'Privacidade', detalhe: 'Termos e política publicados', Icon: Lock },

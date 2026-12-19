@@ -1,6 +1,5 @@
 import React from 'react';
-import { appendUtmParams, TRIAL_CHECKOUT_URL } from '../utils/utm';
-import { PRECOS_PROFISSIONAL } from '../precos';
+import { ZapLink } from './ZapLink';
 import { IconCheck } from './Icons';
 
 interface PlanosProps {
@@ -16,7 +15,7 @@ interface PlanItem {
   itens: string[];
 }
 
-// Dois planos: Básico e PRO (decisão do proprietário, 19/12/2026). Os VALORES ficam em ../precos.ts ("a definir" até lá).
+// Dois planos: Básico e PRO, SEM preço na página (decisão do proprietário, 19/12/2026): cada um leva ao WhatsApp.
 // Os itens são os do modelo original (Starter e Pro); o Elite saiu. Ver a lista de promessas a conferir com o app.
 const PLANS: PlanItem[] = [
   {
@@ -62,13 +61,11 @@ export function Planos({ search }: PlanosProps) {
         <h2>
           Escolha o plano perfeito <span className="realce">para você</span>
         </h2>
-        <p>Comece grátis. Sem fidelidade. Cancele quando quiser.</p>
+        <p>Fale com a gente para conhecer os planos.</p>
       </div>
 
       <div className="lista">
         {PLANS.map((plan) => {
-          const checkoutHref = appendUtmParams(TRIAL_CHECKOUT_URL, search);
-          const valor = PRECOS_PROFISSIONAL[plan.chave];
           return (
             <article
               key={plan.chave}
@@ -78,25 +75,7 @@ export function Planos({ search }: PlanosProps) {
               <h3>{plan.nome}</h3>
               <p className="resumo">{plan.resumo}</p>
 
-              <div className="preco">
-                <span className="antes" />
-                <div className="valor">
-                  {valor ? (
-                    <>
-                      <span className="moeda">R$</span>
-                      <strong>{valor}</strong>
-                      <span className="mes">/mês</span>
-                    </>
-                  ) : (
-                    <strong>A definir</strong>
-                  )}
-                </div>
-                <span className="cobranca">{valor ? 'Cobrado mês a mês' : 'Valor em breve'}</span>
-              </div>
-
-              <a className={`botao${plan.destaque ? '' : ' vidro'}`} href={checkoutHref}>
-                Começar grátis por 10 dias
-              </a>
+              <ZapLink classe={`botao${plan.destaque ? '' : ' vidro'}`} />
 
               <span className="titulo">{plan.titulo}</span>
               <ul>

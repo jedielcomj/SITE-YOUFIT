@@ -190,12 +190,12 @@ export function Hero({ search }: HeroProps) {
           <a className="botao" href={checkoutUrl}>
             Teste grátis
           </a>
-          <span className="nota celular">10 dias grátis, cancele quando quiser.</span>
+          <span className="nota celular">7 dias grátis, cancele quando quiser.</span>
           <a className="botao vidro" href="#planos">
             Ver planos
           </a>
         </div>
-        <span className="nota computador">10 dias grátis, cancele quando quiser.</span>
+        <span className="nota computador">7 dias grátis, cancele quando quiser.</span>
       </div>
     </section>
   );

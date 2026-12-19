@@ -280,7 +280,7 @@ export function Perdas({ search }: PerdasProps) {
           <a className={`botao${checkedCount >= 3 ? ' urgente' : ''}`} href={checkoutUrl}>
             Quero parar de perder dinheiro
           </a>
-          <span className="nota">10 dias grátis, cancele quando quiser.</span>
+          <span className="nota">7 dias grátis, cancele quando quiser.</span>
         </div>
       </div>
     </section>
