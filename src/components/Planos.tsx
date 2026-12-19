@@ -18,11 +18,15 @@ interface PlanItem {
 }
 
 type Periodo = 'mes' | 'trimestre' | 'ano';
-const PERIODOS: { id: Periodo; nome: string; unidade: string }[] = [
+// Espelha SELF_SERVE_SELLABLE_CYCLES do servidor (billingPlan.ts): hoje só o mensal é vendido.
+// Trimestre e ano têm preço no servidor (B241), mas ficam escondidos até serem ligados lá. Ligar = acrescentar o ciclo aqui.
+const PERIODOS_TODOS: { id: Periodo; nome: string; unidade: string }[] = [
   { id: 'mes', nome: 'Mês', unidade: '/mês' },
   { id: 'trimestre', nome: 'Trimestre', unidade: '/trimestre' },
   { id: 'ano', nome: 'Ano', unidade: '/ano' },
 ];
+const PERIODOS_A_VENDA: Periodo[] = ['mes'];
+const PERIODOS = PERIODOS_TODOS.filter((p) => PERIODOS_A_VENDA.includes(p.id));
 
 const PLANS: PlanItem[] = [
   {
@@ -70,6 +74,7 @@ export function Planos({ search }: PlanosProps) {
         <p>Teste 14 dias grátis antes de escolher.</p>
       </div>
 
+      {PERIODOS.length > 1 && (
       <div className="periodo">
         {PERIODOS.map((p) => (
           <button
@@ -83,6 +88,7 @@ export function Planos({ search }: PlanosProps) {
           </button>
         ))}
       </div>
+      )}
 
       <div className="lista">
         {PLANS.map((plan) => {
