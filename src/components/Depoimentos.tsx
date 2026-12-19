@@ -12,7 +12,7 @@ interface Testimonial {
   texto: string;
 }
 
-// M136: as seis fotos são do proprietário; nome, cargo e texto ainda precisam ser do YouFit (os de antes eram da MetaFit,
+// M136: as seis fotos são do proprietário; nome, cargo e texto ainda precisam ser do YouFit (os de antes eram de outra marca,
 // ver docs/depoimentos-originais.md). Só ligar em config.ts (SHOW_TESTIMONIALS) com os três preenchidos.
 const fotoDe = (arquivo: string): Testimonial => ({ nome: '', cargo: '', texto: '', foto: `/imagens/${arquivo}.webp` });
 const TESTIMONIALS: Testimonial[] = [
