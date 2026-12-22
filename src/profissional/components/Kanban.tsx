@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
 import { EmBreve } from './EmBreve';
 import { BrowserLockIcon, IconArrowRight, IconCheck } from './Icons';
 
@@ -10,50 +10,8 @@ const KANBAN_BULLETS = [
 ];
 
 export function Kanban() {
-  const sectionRef = useRef<HTMLElement | null>(null);
-
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const section = sectionRef.current;
-    if (!section) return;
-
-    const activateVideos = () => {
-      section.querySelectorAll<HTMLVideoElement>('video[data-src]').forEach((video) => {
-        if (video.offsetParent === null) return;
-        if (video.dataset.poster) {
-          video.poster = video.dataset.poster;
-        }
-        if (video.dataset.src) {
-          video.src = video.dataset.src;
-          video.removeAttribute('data-src');
-        }
-        const p = video.play();
-        if (p && typeof p.catch === 'function') p.catch(() => {});
-      });
-    };
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          activateVideos();
-        }
-      },
-      { rootMargin: '1500px 0px' }
-    );
-    observer.observe(section);
-
-    const timer = window.setTimeout(activateVideos, 1200);
-    window.addEventListener('resize', activateVideos);
-
-    return () => {
-      observer.disconnect();
-      window.clearTimeout(timer);
-      window.removeEventListener('resize', activateVideos);
-    };
-  }, []);
-
   return (
-    <section ref={sectionRef} className="kanban" id="kanban">
+    <section className="kanban" id="kanban">
       <div className="conteudo">
         <div className="cena">
           <div className="computador">
@@ -66,39 +24,31 @@ export function Kanban() {
                 </span>
                 <span className="endereco">
                   <BrowserLockIcon />
-                  youfit-indie.vercel.app/kanban
+                  exemplo ilustrativo
                 </span>
               </div>
-              <video
+              <img
                 className="filme"
-                data-src="/videos/xymhhfnjfly5j8mo-kanban3-desktop.mp4"
-                data-poster="/imagens/cari4yln7r9yre03-kanban3-desktop-poster.webp"
-                poster="/imagens/cari4yln7r9yre03-kanban3-desktop-poster.webp"
+                src="/imagens/app/kanban-desktop.svg"
                 width={1280}
                 height={788}
-                muted
-                loop
-                playsInline
-                preload="none"
-                aria-label="Quadro Kanban da YouFit com alunos sendo arrastados entre as etapas"
+                loading="lazy"
+                decoding="async"
+                alt="Exemplo ilustrativo de quadro Kanban com alunos em etapas, da anamnese aos ajustes do plano"
               />
             </div>
           </div>
 
           <div className="celular">
             <div className="quadro">
-              <video
+              <img
                 className="filme"
-                data-src="/videos/kbeson7n9cor2h1n-kanban3-celular.mp4"
-                data-poster="/imagens/6my0d49rp8tzfm6x-kanban3-celular-poster.webp"
-                poster="/imagens/6my0d49rp8tzfm6x-kanban3-celular-poster.webp"
+                src="/imagens/app/kanban-celular.svg"
                 width={960}
-                height={491}
-                muted
-                loop
-                playsInline
-                preload="none"
-                aria-label="Cards de alunos sendo arrastados entre as etapas do Kanban"
+                height={492}
+                loading="lazy"
+                decoding="async"
+                alt="Exemplo ilustrativo de cards de alunos nas etapas do Kanban"
               />
             </div>
           </div>

@@ -103,8 +103,8 @@ export function Pay() {
                   <StatusSignalIcons />
                 </div>
                 <img
-                  src="/imagens/ighi5rz5oj0q2bhb-claro-financeiro-celular.webp"
-                  alt="Financeiro da YouFit no celular com saldo disponível, saldo pendente e os pagamentos dos alunos"
+                  src="/imagens/app/financeiro-celular.svg"
+                  alt="Exemplo ilustrativo do Financeiro no celular, com valores recebidos, a receber e em atraso e as mensalidades dos alunos"
                   width={900}
                   height={1602}
                   loading="lazy"
@@ -126,12 +126,12 @@ export function Pay() {
                 </span>
                 <span className="endereco">
                   <BrowserLockIcon />
-                  youfit-indie.vercel.app/financeiro
+                  exemplo ilustrativo
                 </span>
               </div>
               <img
-                src="/imagens/n4j9ck7zhgwx58t5-claro-financeiro-desktop.webp"
-                alt="Painel Financeiro da YouFit no computador com saldos, botões de saque e a lista de transações dos alunos"
+                src="/imagens/app/financeiro-desktop.svg"
+                alt="Exemplo ilustrativo do Financeiro no computador, com valores recebidos, a receber e em atraso e as mensalidades dos alunos"
                 width={1600}
                 height={1000}
                 loading="lazy"
