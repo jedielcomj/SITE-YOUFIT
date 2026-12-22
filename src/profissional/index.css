@@ -4515,3 +4515,31 @@ footer.rodape .base span {
   .menu .acoes .entrar { padding: 8px 6px; }
   .menu .acoes .botao { padding: 8px 12px; font-size: 13px; }
 }
+
+/* ---- selo "Em breve" (M141): recursos que o app ainda não tem ---- */
+.em-breve {
+  display: inline-flex;
+  margin-left: 8px;
+  padding: 2px 9px;
+  align-items: center;
+  vertical-align: middle;
+  font-family: var(--bold);
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--cor-destaque-viva);
+  background: rgba(209, 22, 31, 0.12);
+  border: 1px solid rgba(209, 22, 31, 0.45);
+  border-radius: 999px;
+}
+
+h2 .em-breve,
+h3 .em-breve {
+  font-size: 12px;
+}
+
+.selo .em-breve {
+  margin-left: 4px;
+}

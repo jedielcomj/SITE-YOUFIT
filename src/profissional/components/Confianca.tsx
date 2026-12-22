@@ -1,5 +1,5 @@
 import React from 'react';
-import { Award, CreditCard, Lock, ShieldCheck } from 'lucide-react';
+import { Award, CreditCard, ShieldCheck, Smartphone } from 'lucide-react';
 import { motion } from 'motion/react';
 
 interface TrustBadge {
@@ -10,18 +10,18 @@ interface TrustBadge {
 
 const TRUST_BADGES: TrustBadge[] = [
   {
-    titulo: 'Pagamento Seguro',
-    detalhe: 'Checkout criptografado com SSL 256-bit',
-    Icon: Lock,
+    titulo: 'Sem loja de aplicativos',
+    detalhe: 'O aluno instala pelo navegador do celular',
+    Icon: Smartphone,
   },
   {
-    titulo: 'Dados Protegidos',
-    detalhe: 'Conformidade LGPD e backup em nuvem',
+    titulo: 'Privacidade',
+    detalhe: 'Termos de uso e política de privacidade publicados',
     Icon: ShieldCheck,
   },
   {
-    titulo: 'Pix & Cartão Automáticos',
-    detalhe: 'Cobrança recorrente sem taxa oculta',
+    titulo: 'Controle de mensalidades',
+    detalhe: 'Vencimentos e atrasos num painel só',
     Icon: CreditCard,
   },
   {

@@ -1,4 +1,5 @@
 import React from 'react';
+import { EmBreve } from './EmBreve';
 import { ZapLink } from './ZapLink';
 import { IconCheck } from './Icons';
 
@@ -12,7 +13,7 @@ interface PlanItem {
   destaque?: boolean;
   resumo: string;
   titulo: string;
-  itens: string[];
+  itens: (string | { texto: string; breve: true })[];
 }
 
 // Dois planos: Básico e PRO, SEM preço na página (decisão do proprietário, 19/12/2026): cada um leva ao WhatsApp.
@@ -24,13 +25,14 @@ const PLANS: PlanItem[] = [
     resumo: 'Para quem está profissionalizando a operação agora.',
     titulo: 'Incluso',
     itens: [
-      'Até 25 alunos',
+      'Gestão de alunos e mensalidades',
       'Construtor de treinos, com vídeos próprios',
-      'Construtor de dietas',
+      { texto: 'Construtor de dietas', breve: true },
       'Lembretes automáticos',
-      'Gestão de pagamentos e cobrança automática',
+      'Controle de pagamentos e vencimentos',
+      { texto: 'Cobrança automática', breve: true },
       'Anamnese personalizada',
-      'Kanban estilo Trello',
+      { texto: 'Kanban estilo Trello', breve: true },
       'App YouFit para alunos, gratuito',
     ],
   },
@@ -41,14 +43,13 @@ const PLANS: PlanItem[] = [
     resumo: 'Para quem quer crescer com estratégia, não só com esforço.',
     titulo: 'Tudo do Básico, mais',
     itens: [
-      'Até 50 alunos',
-      'Feedbacks personalizados',
-      'Ranking de engajamento de alunos',
+      { texto: 'Feedbacks personalizados', breve: true },
+      { texto: 'Ranking de engajamento de alunos', breve: true },
       'Formulários personalizados',
-      'Cupons de desconto',
-      'Afiliados da consultoria',
-      'Integração com Google Agenda',
-      'Trackeamento de links',
+      { texto: 'Cupons de desconto', breve: true },
+      { texto: 'Afiliados da consultoria', breve: true },
+      { texto: 'Integração com Google Agenda', breve: true },
+      { texto: 'Trackeamento de links', breve: true },
     ],
   },
 ];
@@ -79,12 +80,18 @@ export function Planos({ search }: PlanosProps) {
 
               <span className="titulo">{plan.titulo}</span>
               <ul>
-                {plan.itens.map((item) => (
-                  <li key={item}>
-                    <IconCheck />
-                    <span>{item}</span>
-                  </li>
-                ))}
+                {plan.itens.map((item) => {
+                  const texto = typeof item === 'string' ? item : item.texto;
+                  return (
+                    <li key={texto}>
+                      <IconCheck />
+                      <span>
+                        {texto}
+                        {typeof item !== 'string' && <EmBreve />}
+                      </span>
+                    </li>
+                  );
+                })}
               </ul>
             </article>
           );

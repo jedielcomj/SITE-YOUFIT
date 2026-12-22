@@ -35,3 +35,24 @@ Lista SEM mudar nada na página (pedido de 19/12/2026). Base do "app hoje": CLAU
 
 ## Trocas já feitas (não são promessas)
 Marca e links MetaFit saíram; checkout/login apontam para o app YouFit; CNPJ, e-mail e telefone antigos saíram; o WhatsApp vem de VITE_WHATSAPP_NUMBER (vazio = "em breve"); planos só Básico e PRO, SEM preço, com "Falar com a gente"; o Elite saiu (a ordem do Jeh era dois planos).
+
+## M141 (20/12/2026, resposta do proprietário): selo "EM BREVE" e frases ajustadas
+Conferido no código do Software (só leitura). Existe hoje: formulário/anamnese, treino com vídeo e registro de séries, fotos de evolução, avisos e push, convite de aluno e importação por planilha, controle de mensalidade e vencimento, cobrança por WhatsApp feita à mão, termos e política publicados. NÃO existe: cupom, Google Agenda, rastreio de links para o Personal, kanban, funil, WhatsApp automático, saldo/saque do YouFit Pay, construtor de dieta do Personal, equipe/colaboradores, app em loja, migração feita pela equipe. Afiliados existem só no painel do DEV, não para a consultoria do Personal. Selo é o componente `EmBreve` (`src/profissional/components/EmBreve.tsx`). Depoimentos seguem desligados.
+
+| Onde | Antes | Depois |
+|---|---|---|
+| Pay (título) | "O dinheiro do aluno cai sozinho na sua conta" | "…vai cair sozinho…" + selo; texto no futuro |
+| Pay (itens) | cobrança recorrente / saldo na hora | os dois com selo; "pagamentos manuais registrados" sem selo (existe) |
+| Pay (aviso do celular) | "Pagamento recebido" | "Exemplo: pagamento recebido" |
+| Pay e Kanban (links) | "Automatize as cobranças…" / "Organize seus alunos num quadro só" | "Ver os planos" |
+| Whats | "trabalhando no automático" | "vai trabalhar no automático" + selo; texto no futuro |
+| Kanban | título e 4 itens no presente | selo no título e em cada item; texto no futuro |
+| Cartas | Tela de dieta, Substituições | selo no título; "hidratação", "pagamento confirmado", "manipulados", "peso" e dieta nas notificações/histórico tirados |
+| Planos Básico | "Até 25 alunos"; "Construtor de dietas"; "Gestão de pagamentos e cobrança automática"; "Kanban" | "Gestão de alunos e mensalidades"; dietas, cobrança automática e Kanban com selo; "Controle de pagamentos e vencimentos" |
+| Planos PRO | "Até 50 alunos"; feedbacks, ranking, cupons, afiliados, Google Agenda, trackeamento | limite tirado; os seis com selo; "Formulários personalizados" sem selo (existe) |
+| Confiança | "SSL 256-bit / checkout"; "Conformidade LGPD e backup"; "Cobrança recorrente sem taxa oculta" | "Sem loja de aplicativos"; "Privacidade: termos de uso e política publicados"; "Controle de mensalidades" |
+| Topo | "Cobrança automática…"; "Atenda 100 alunos com a mesma facilidade que atende 10" | sem cobrança automática; "Alunos, treinos e mensalidades organizados, no lugar de planilhas e PDFs soltos" |
+| Perdas | "a cobrança é recorrente e o lembrete sai sozinho"; "Quero parar de perder dinheiro" | "vencimentos e atrasos num painel só; cobrança e lembrete automáticos estão chegando"; "Quero organizar meu financeiro" |
+| FAQ | taxa do YouFit Pay; migração pela equipe; plano Elite; app com marca própria; suporte chat/e-mail/WhatsApp; "criptografia e mais altos padrões" | Pay "chegando"; migração com selo (hoje: planilha e convite); equipe "ainda não" com selo; app em loja com selo e "hoje é pelo navegador"; "fale com a gente"; privacidade = termos e política publicados |
+
+Ainda para decidir: as imagens grandes do painel (Financeiro e Kanban) são telas de outra marca ("MetaFit") com recursos que o app não tem; estão na página como no original. Trocar por telas do YouFit ou tirar.

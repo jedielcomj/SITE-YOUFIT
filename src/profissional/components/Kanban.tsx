@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { EmBreve } from './EmBreve';
 import { BrowserLockIcon, IconArrowRight, IconCheck } from './Icons';
 
 const KANBAN_BULLETS = [
@@ -105,11 +106,14 @@ export function Kanban() {
 
         <div className="texto">
           <span className="selo">Kanban de alunos</span>
-          <h2>Veja em que etapa cada aluno está</h2>
+          <h2>
+            Veja em que etapa cada aluno vai estar
+            <EmBreve />
+          </h2>
           <p>
-            Cada aluno vira um card no quadro, da anamnese à entrega do plano. Arraste de uma etapa
-            para a outra e saiba na hora quem está esperando por você, sem planilha e sem lista no
-            bloco de notas.
+            Cada aluno vai virar um card no quadro, da anamnese à entrega do plano. Você vai arrastar
+            de uma etapa para a outra e saber na hora quem está esperando por você, sem planilha e sem
+            lista no bloco de notas.
           </p>
           <ul>
             {KANBAN_BULLETS.map((item) => (
@@ -117,12 +121,15 @@ export function Kanban() {
                 <span className="marca">
                   <IconCheck />
                 </span>
-                <span>{item}</span>
+                <span>
+                  {item}
+                  <EmBreve />
+                </span>
               </li>
             ))}
           </ul>
           <a className="link" href="#planos">
-            Organize seus alunos num quadro só
+            Ver os planos
             <IconArrowRight />
           </a>
         </div>

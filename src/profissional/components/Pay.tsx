@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
+import { EmBreve } from './EmBreve';
 import { BrowserLockIcon, IconArrowRight, IconCheck, StatusSignalIcons, YouFitMark } from './Icons';
 
 const PAYMENTS = [
@@ -10,10 +11,10 @@ const PAYMENTS = [
 
 const WHEN_LABELS = ['agora', 'há 1 min', 'há 3 min'];
 
-const PAY_BULLETS = [
-  'Cobrança recorrente todo mês, sem você lembrar ninguém',
-  'Saldo disponível e pendente atualizados na hora',
-  'Pagamentos manuais registrados no mesmo painel',
+const PAY_BULLETS: { texto: string; breve?: boolean }[] = [
+  { texto: 'Cobrança recorrente todo mês, sem você lembrar ninguém', breve: true },
+  { texto: 'Saldo disponível e pendente atualizados na hora', breve: true },
+  { texto: 'Pagamentos manuais registrados no mesmo painel' },
 ];
 
 export function Pay() {
@@ -37,24 +38,30 @@ export function Pay() {
       <div className="conteudo">
         <div className="texto">
           <span className="selo">Recebimento automático</span>
-          <h2>O dinheiro do aluno cai sozinho na sua conta</h2>
+          <h2>
+            O dinheiro do aluno vai cair sozinho na sua conta
+            <EmBreve />
+          </h2>
           <p>
-            O aluno paga por Pix ou cartão pelo YouFit Pay e o valor entra no seu saldo sem você
-            cobrar ninguém. No painel você vê o que já está pronto para saque, o que ainda vai
-            liberar e quem pagou.
+            O aluno vai pagar por Pix ou cartão pelo YouFit Pay e o valor vai entrar no seu saldo sem
+            você cobrar ninguém. No painel você vai ver o que já está pronto para saque, o que ainda
+            vai liberar e quem pagou.
           </p>
           <ul>
             {PAY_BULLETS.map((item) => (
-              <li key={item}>
+              <li key={item.texto}>
                 <span className="marca">
                   <IconCheck />
                 </span>
-                <span>{item}</span>
+                <span>
+                  {item.texto}
+                  {item.breve && <EmBreve />}
+                </span>
               </li>
             ))}
           </ul>
           <a className="link" href="#planos">
-            Automatize as cobranças da sua consultoria
+            Ver os planos
             <IconArrowRight />
           </a>
         </div>
@@ -80,7 +87,7 @@ export function Pay() {
                       <b>YouFit</b>
                       <small>{WHEN_LABELS[0]}</small>
                     </span>
-                    <strong>Pagamento recebido</strong>
+                    <strong>Exemplo: pagamento recebido</strong>
                     <span className="msg">
                       {current.nome} · {current.produto} · + {current.valor}
                     </span>
@@ -150,7 +157,7 @@ export function Pay() {
                       <b>YouFit</b>
                       <small>{WHEN_LABELS[0]}</small>
                     </span>
-                    <strong>Pagamento recebido</strong>
+                    <strong>Exemplo: pagamento recebido</strong>
                     <span className="msg">
                       {current.nome} comprou {current.produto} · + {current.valor}
                     </span>

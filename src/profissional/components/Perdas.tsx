@@ -218,8 +218,8 @@ export function Perdas({ search }: PerdasProps) {
           <p className="premissa">
             Estimativa: 1 em cada 10 alunos atrasa ou some sem pagar e 1 em cada 20 não renova
             porque ninguém cobrou. No WhatsApp são uns 15 min por aluno entre lembrete, conferir
-            Pix, cobrar atrasado e renovar, mais 1h para fechar o mês. Com a YouFit a cobrança é
-            recorrente e o lembrete sai sozinho.
+            Pix, cobrar atrasado e renovar, mais 1h para fechar o mês. Com a YouFit você vê
+            vencimentos e atrasos num painel só; a cobrança e o lembrete automáticos estão chegando.
           </p>
         </div>
 
@@ -278,7 +278,7 @@ export function Perdas({ search }: PerdasProps) {
           </div>
 
           <a className={`botao${checkedCount >= 3 ? ' urgente' : ''}`} href={checkoutUrl}>
-            Quero parar de perder dinheiro
+            Quero organizar meu financeiro
           </a>
           <span className="nota">7 dias grátis, cancele quando quiser.</span>
         </div>

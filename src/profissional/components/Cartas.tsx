@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { EmBreve } from './EmBreve';
 import { AnimatePresence, motion } from 'motion/react';
 import { StatusSignalIcons, YouFitMark } from './Icons';
 
@@ -6,6 +7,7 @@ interface CardItem {
   num: string;
   tipo: 'tela' | 'filmado' | 'avisos' | 'slider';
   titulo: string;
+  breve?: boolean;
   texto: string;
   imagem?: string;
   reserva?: string;
@@ -26,7 +28,7 @@ const CARDS: CardItem[] = [
     reserva: '/assets/aistudio/image_68706cd1.png',
     alt: 'Tela inicial do app YouFit com fichas de treino, referências gerais e semana de treinos',
     texto:
-      'Tudo do dia numa tela só: treino, dieta, hidratação e próximos treinos. O aluno abre o app e sabe exatamente o que fazer hoje, sem depender de mensagem sua.',
+      'Tudo do dia numa tela só: treino e próximos treinos. O aluno abre o app e sabe exatamente o que fazer hoje, sem depender de mensagem sua.',
   },
   {
     num: '02',
@@ -54,6 +56,7 @@ const CARDS: CardItem[] = [
     tipo: 'tela',
     inversa: true,
     titulo: 'Tela de dieta',
+    breve: true,
     imagem: '/imagens/nvrqr3ew6m7vaya0-claro-dieta.webp',
     reserva: '/imagens/reserva/screen-5.jpeg',
     alt: 'Dieta do aluno com refeições do dia, calorias e macros de cada uma',
@@ -64,6 +67,7 @@ const CARDS: CardItem[] = [
     num: '05',
     tipo: 'tela',
     titulo: 'Substituições',
+    breve: true,
     imagem: '/imagens/8wtzc0j4e4g06ly1-claro-substituicao-almoco.webp',
     reserva: '/imagens/nvrqr3ew6m7vaya0-claro-dieta.webp',
     alt: 'Opções de troca no almoço: peito de frango por carne moída, tilápia ou peito de peru',
@@ -87,7 +91,7 @@ const CARDS: CardItem[] = [
     tipo: 'avisos',
     titulo: 'Notificações',
     texto:
-      'Treino liberado, dieta atualizada, pagamento confirmado: o aluno e você são avisados na hora, sem ninguém precisar mandar mensagem.',
+      'Treino liberado e avisos do Personal chegam no celular do aluno, sem ninguém precisar mandar mensagem.',
   },
   {
     num: '08',
@@ -98,7 +102,7 @@ const CARDS: CardItem[] = [
     depois: '/imagens/6w3lllsgoxl5wtgw-claro-fotos-depois-julia.webp',
     alt: 'Slider comparando a foto de antes e a de depois do aluno',
     texto:
-      'Fotos de frente, lado e costas lado a lado, com peso e data. O aluno vê o resultado acontecendo, e resultado visível é o que faz ele renovar.',
+      'Fotos de frente e de lado, lado a lado, com a data de cada uma. O aluno vê o resultado acontecendo, e resultado visível é o que faz ele renovar.',
   },
   {
     num: '09',
@@ -108,7 +112,7 @@ const CARDS: CardItem[] = [
     reserva: '/imagens/reserva/screen-4.jpeg',
     alt: 'Histórico de treinos do aluno em calendário, com treinos e volume do mês',
     texto:
-      'Treinos, dietas e manipulados anteriores guardados no perfil do aluno. A evolução completa em segundos, sem procurar em conversa antiga.',
+      'Treinos anteriores guardados no perfil do aluno. A evolução completa em segundos, sem procurar em conversa antiga.',
   },
 ];
 
@@ -120,8 +124,8 @@ interface LockNotification {
 
 const NOTIFICATIONS: LockNotification[] = [
   { quando: 'agora', titulo: 'Treino D liberado', texto: 'Seu treinador atualizou sua ficha' },
-  { quando: 'há 5 min', titulo: 'Plano alimentar atualizado', texto: 'Nova refeição às 10:00' },
-  { quando: 'há 30 min', titulo: 'Pagamento confirmado', texto: 'Plano mensal · R$ 297,00' },
+  { quando: 'há 5 min', titulo: 'Aviso do seu treinador', texto: 'Abra o app para ler' },
+  { quando: 'há 30 min', titulo: 'Semana de treinos', texto: 'Seu treino de hoje está no app' },
   { quando: 'ontem', titulo: 'Hora da foto de evolução', texto: 'Registre seu progresso desta semana' },
 ];
 
@@ -403,7 +407,10 @@ export function Cartas() {
             <article key={card.num} className={`carta${card.inversa ? ' inversa' : ''}`}>
               <div className="texto">
                 <span className="numero">{card.num}</span>
-                <h3>{card.titulo}</h3>
+                <h3>
+                  {card.titulo}
+                  {card.breve && <EmBreve />}
+                </h3>
                 <p>{card.texto}</p>
               </div>
 

@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { EmBreve } from './EmBreve';
 import { AnimatePresence, motion } from 'motion/react';
 
 interface ChatMessage {
@@ -160,13 +161,14 @@ export function Whats() {
           <div className="topo">
             <span className="selo">Integração com WhatsApp</span>
             <h2>
-              Seu <span className="zap">WhatsApp</span> trabalhando{' '}
+              Seu <span className="zap">WhatsApp</span> vai trabalhar{' '}
               <span className="realce">no automático</span>
+              <EmBreve />
             </h2>
             <p>
               Parabéns no aniversário, cobrança de formulário, avisos de evolução e mensagens prontas
-              saem sozinhos para o aluno. Você não digita nada e o aluno sente que você está sempre
-              por perto.
+              vão sair sozinhos para o aluno. Você não vai digitar nada e o aluno vai sentir que você
+              está sempre por perto.
             </p>
           </div>
         </div>

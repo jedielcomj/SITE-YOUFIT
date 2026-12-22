@@ -179,12 +179,10 @@ export function Hero({ search }: HeroProps) {
           A plataforma que organiza sua <span className="realce">consultoria online</span>
         </h1>
         <p>
-          Cobrança automática, formulários, controle de alunos, treino, dieta, controle financeiro e
-          muito mais.
+          Formulários, controle de alunos, treino e controle de mensalidades, tudo num lugar só.
         </p>
         <p className="reforco">
-          Atenda 100 alunos com a mesma facilidade que atende 10. Tchau Excel, Google Drive e PDFs
-          soltos.
+          Alunos, treinos e mensalidades organizados, no lugar de planilhas e PDFs soltos.
         </p>
         <div className="acoes">
           <a className="botao" href={checkoutUrl}>
